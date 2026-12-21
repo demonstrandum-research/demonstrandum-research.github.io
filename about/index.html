@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John Erlbacher · Research methods and engineering · Demonstrandum</title>
-<meta name="description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
+<title>John Erlbacher · Research, follow-up work and methods · Demonstrandum</title>
+<meta name="description" content="John Erlbacher, founder of Erlbacher Research, directs Demonstrandum. Explore the papers, subsequent work by other researchers, methods and engineering projects.">
 <link rel="canonical" href="https://demonstrandum-research.org/about/">
-<meta property="og:title" content="John Erlbacher · Research methods and engineering · Demonstrandum">
-<meta property="og:description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
+<meta property="og:title" content="John Erlbacher · Research, follow-up work and methods · Demonstrandum">
+<meta property="og:description" content="John Erlbacher, founder of Erlbacher Research, directs Demonstrandum. Explore the papers, subsequent work by other researchers, methods and engineering projects.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demonstrandum-research.org/about/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -24,13 +24,32 @@
 </header>
 <main>
   <div class="wrap">
-    <p class="crumb"><a href="/">Demonstrandum</a> &middot; Methods</p>
+    <p class="crumb"><a href="/">Demonstrandum</a> &middot; About</p>
     <h1 class="page">John Erlbacher</h1>
     <p class="label">Founder &amp; Research Director · Erlbacher Research</p>
-    <p class="intro">I look for problems where a single construction, proof or counterexample can change what we know. Then I design a way to tell whether we have actually succeeded.</p>
-    <p>I founded Erlbacher Research to pursue difficult problems in mathematics and engineering. I direct Demonstrandum, our AI-assisted mathematics program. I choose the problems, decide which approaches to pursue and take responsibility for the results we release.</p>
-    <p>My work includes the <a href="/#erdos">sharp four-integer result on Erdős problem 866</a> with Wouter van Doorn, a <a href="/p/no-5-on-a-sphere/">record-setting grid construction</a> for AlphaEvolve Problem 60 and <a href="/p/strong-majority/">formal proofs in graph theory</a>.</p>
-    <p class="caption"><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a> &nbsp; · &nbsp; <a href="https://orcid.org/0009-0003-6851-4139">ORCID</a> &nbsp; · &nbsp; <a href="/#papers">Papers and notes</a></p>
+    <p class="intro">I founded Erlbacher Research to work on problems where one good example can change the question everyone is asking.</p>
+    <p>I direct Demonstrandum, our AI-assisted mathematics program. My work starts with choosing the problem and deciding what would count as an answer. I set AI agents to look for competing proofs and counterexamples, review the evidence and take responsibility for what we release.</p>
+    <p>One example is <a href="/#conjectures">Erdős problem 866</a>. Our first proof for four positive integers worked from <i>n</i> = 331,777 onward. The small cases suggested the answer might hold all the way down to six. Wouter van Doorn and I wrote the <a href="https://arxiv.org/abs/2609.39314">paper establishing that precise cutoff</a>. The same investigation led to a conjecture about five integers that other researchers have since taken up.</p>
+    <p class="caption"><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a> &nbsp; · &nbsp; <a href="https://orcid.org/0009-0003-6851-4139">ORCID</a> &nbsp; · &nbsp; <a href="/#papers">Papers and notes</a> &nbsp; · &nbsp; <a href="#methods">Methods</a> &nbsp; · &nbsp; <a href="#engineering">Engineering</a></p>
+
+    <section id="follow-up">
+      <h2>What followed the work</h2>
+      <p class="caption">Selected external sources · Updated 21 December 2026</p>
+      <p>Some researchers picked up a question from our manuscripts. Others reached the same answer independently and compared their findings with ours. The links below go to their own accounts.</p>
+      <h3>Five integers, with or without a positivity condition</h3>
+      <p>Section 10 of the <a href="https://github.com/demonstrandum-research/artifacts/blob/ec4b50507451094cd0e3710ceb9d9f1838aa58a0/problems/p4-erdos866/paper/draft-866.pdf">July draft</a> developed a way to search for five integers by splitting the problem into a group of three and a pair. <a href="https://aixiv.online/abs/2609.03148">Boyang Hu’s September preprint</a> explicitly builds on that approach, reporting a result for all <i>n</i> ≥ 2<sup>64</sup> when zero and negative integers are allowed.</p>
+      <p><a href="https://aixiv.online/abs/2611.02994">Bennet Luis Koch</a> reports the same threshold for <i>n</i> ≥ 94,000. <a href="https://github.com/Woett/Mathematical-shorts/blob/0a1ffe91acb18d54a2356c08f6886888c77a6e34/The%20cardinality%20of%20a%20set%20containing%20the%20pairwise%20sums%20of%20five%20integers.pdf">Wouter van Doorn’s December note</a> reaches the proposed <i>n</i> ≥ 15 cutoff. It also credits earlier work by Erlbacher and Koch for sufficiently large <i>n</i>.</p>
+      <p>Requiring all five integers to be positive brings in the Fibonacci numbers. <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/">Cinna Davis</a> reports a proof of Erlbacher’s C3 for every <i>n</i> ≥ 13 and a classification of the largest avoiding sets for sufficiently large <i>n</i>. The <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/prior-art/">source notes</a> credit Erlbacher’s lower bound and construction. The <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/review/">full proof awaits independent review</a>.</p>
+      <p>In <a href="https://aixiv.online/abs/2612.04327">a separate December preprint</a>, Koch reports the Fibonacci threshold for <i>n</i> ≥ 9,227,465 with an additional constraint that all ten sums differ. The independent research index aiXiv tracks this question as <a href="https://aixiv.online/problems/erlbachers-fibonacci-conjecture">Erlbacher’s Fibonacci conjecture</a>.</p>
+      <h3>From a 14-vertex graph to an infinite family</h3>
+      <p>We showed that two different descriptions of <a href="/p/wave-1/#pandey">the same graph</a> give opposite predictions under Pandey’s conjecture. <a href="https://github.com/anaxia-research/eConjectureGPParity">Deep Bhattacharjee</a> credits our refutation and gives a general construction that produces infinitely many such pairs. The <a href="https://the-omega-institute.github.io/trureturing-mdbook/Blueprint/D5/S3/Combinatorics/GeneralizedPetersen/ParityRefutation.html">Omega Institute’s Lean account</a> also identifies the triangular prism in our release as an earlier counterexample.</p>
+      <h3>Independent searches that met at the same answer</h3>
+      <p>For <a href="/p/graffiti-143-154/#follow-up">Graffiti 143 and 154</a>, a separate search rediscovered two of our graphs. Its <a href="https://github.com/jzone3/solving-math-problems/blob/b2b316a51889095d717a041e57dd1e0a013e39a4/solutions/P07/PRIORITY.md">July priority note</a> records the match and credits our June release. The other project supplied a Lean formalization for 154.</p>
+      <p>In discrete geometry, a <a href="https://github.com/milesandmistakes/no-five-sphere-grid-certificates/blob/v1.1.1/PRIOR_ART.md">separate certificate project</a> verified our four larger grids. On the 13³ grid, <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/7">Ganador1</a> matched 36 points without the symmetry we used. In December, <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848">aeskod reached 37</a>. <a href="/p/no-5-on-a-sphere/#explorer">Compare the constructions →</a></p>
+      <h3>Reference works and research coverage</h3>
+      <p>The <a href="https://oeis.org/A000670">On-Line Encyclopedia of Integer Sequences, A000670</a> credits John Erlbacher with proving Mikhail Kurkov’s 2018 formula for the Fubini numbers and links the <a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/note.pdf">proof</a>. These numbers count ways to split a set into ordered groups.</p>
+      <p>AI Proof Watch documents the role of AI and the reported checks for our work on <a href="https://aiproofwatch.com/updates/ai-assisted-proof-of-the-elizalde-luo-pattern-count-7e9c91c0">Elizalde–Luo</a>, <a href="https://aiproofwatch.com/updates/ai-found-cubic-graph-refutes-davila-s-zero-forcing-bound-adbe7e03">Davila</a>, <a href="https://aiproofwatch.com/updates/ai-found-polytopes-refute-the-printed-iris-face-bound-de20e405">IRIS</a>, <a href="https://aiproofwatch.com/updates/ai-found-graph-refutes-a-koch-narayan-domination-bound-c85a8da9">Koch–Narayan</a>, <a href="https://aiproofwatch.com/updates/exact-graph-checks-refute-both-directions-of-pandey-s-parity-conjectur-ff7f8038">Pandey</a> and <a href="https://aiproofwatch.com/problems/sun-trigonometric-permanent-signs">Sun</a>. These listings document the research record. Each project page gives the evidence for the underlying claim.</p>
+    </section>
     <section id="methods">
       <h2>From conjecture to evidence</h2>
       <p>We start with the exact statement in the source paper. What are its assumptions? Would a counterexample to one version also refute another? We record those distinctions before assigning proof searches, counterexample searches and critical review to AI agents.</p>
