@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research archive · Erlbacher Research</title>
+<link rel="canonical" href="https://demonstrandum-research.org/research/">
+<meta name="description" content="Papers, formal proofs, numerical certificates and interactive examples from Demonstrandum, the mathematics program directed by John Erlbacher.">
+<meta property="og:title" content="Research archive · Erlbacher Research">
+<meta property="og:description" content="Papers, formal proofs, numerical certificates and interactive examples from Demonstrandum, the mathematics program directed by John Erlbacher.">
+<meta property="og:url" content="https://demonstrandum-research.org/research/">
+<meta property="og:site_name" content="Erlbacher Research">
+<meta property="og:type" content="website">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
+<style>
+.start{padding:4rem 0;border-bottom:1px solid}
+.start h1{font-size:clamp(3.1rem,6.3vw,6rem);margin:.24em 0}
+.start>p:not(.eyebrow){font:1.45rem/1.4 var(--font)}
+.index{padding:3.3rem 0}
+.row-head,.filters,.bibliography a{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1.2rem}
+.row-head h2{font-size:clamp(2rem,3vw,3.2rem)}
+.filters{gap:.25rem;justify-content:start}
+.feature .filters button{font-size:.9rem;padding:.48rem .75rem;border-radius:3px;border:1px solid transparent}
+.feature .filters button:hover{border-color:var(--ink)}
+.feature .filters button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+#count{display:block;font:.87rem/1.5 var(--mono);margin:1rem 0;color:var(--soft)}
+.entry{display:grid;grid-template-columns:1fr 4fr;gap:4%;text-decoration:none;border-top:1px solid var(--rule);padding:1.65rem 0}
+.entry:hover h3{text-decoration:underline;text-decoration-thickness:1px}
+.entry p{max-width:75ch;color:var(--soft);margin-top:.4rem;font-size:1rem}
+.entry .tag,.kicker{font:.84rem/1.45 var(--mono);color:var(--rust);text-transform:uppercase;letter-spacing:.045em}
+.entry time{display:block;color:var(--soft);text-transform:none;margin-top:.35rem;letter-spacing:0}
+.papers,.two{display:grid;grid-template-columns:2fr 3fr;gap:7%;padding:4rem 0;border-top:1px solid}
+.papers h2,.two h2{margin:.3em 0 .5em}
+.bibliography a{border-top:1px solid var(--rule);padding:.85rem 0;text-decoration:none;flex-wrap:nowrap;align-items:start;font-size:1rem}
+.bibliography small{font:.85rem/1.7 var(--mono);color:var(--rust);white-space:nowrap}
+.links svg{margin-left:.3rem}
+.two a{color:var(--rust)}
+.two p+p{margin-top:1rem}
+@media(max-width:800px){.entry,.papers,.two{grid-template-columns:1fr;gap:1rem;padding:1.6rem 0}.entry time{display:inline;margin-left:1rem}.start{padding:2.5rem 0}.feature .filters button{font-size:.87rem;padding:.42rem .56rem}.entry .tag{font-size:.79rem}.index{padding:2.2rem 0}.two,.papers{padding:2.5rem 0}.bibliography a{font-size:.95rem;gap:1rem}}
+
+</style></head>
+<body class="feature" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/" aria-current="page">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main"><div class="wrap"><div class="start"><p class="eyebrow">Demonstrandum · Mathematics</p><h1>Research archive</h1><p>Start with a question, inspect the evidence or go straight to the paper.</p><div class="links"><a href="/p/wave-1/">The first 13 results</a><a href="#papers">Papers &amp; notes</a><a href="/about/#verification">Verification standards</a><a href="/about/#follow-up">Independent follow-up</a></div></div><section id="research" class="index" aria-labelledby="catalog">
+    <div class="row-head">
+      <h2 id="catalog">Selected work</h2>
+      <div class="filters" role="group" aria-label="Filter by evidence" hidden>
+        <button data-filter="all" aria-pressed="true">All</button>
+        <button data-filter="lean" aria-pressed="false">Lean proofs</button>
+        <button data-filter="proof" aria-pressed="false">Written proof</button><button data-filter="exact" aria-pressed="false">Exact computation</button>
+      </div>
+    </div>
+    <span id="count" aria-live="polite"></span>
+    <div id="entries">
+<a class="entry" data-kind="proof" href="#kurkov"><div class="tag">Combinatorics<time datetime="2026">2026</time></div><div><h3>Kurkov’s formula for the Fubini numbers</h3><p>How many ways can a set be split into ordered groups? The proof and a checker for an identity recorded in OEIS.</p></div></a>
+      <a class="entry" data-kind="lean" href="/p/erdos-866/#erdos">
+        <div class="tag">Number theory<time datetime="2026-09-30">30 Sep 2026</time></div>
+        <div><h3>Pairwise sums of four positive integers</h3>
+        <p>With Wouter van Doorn. The sharp threshold is <i>n</i> + 4 for every <i>n</i> ≥ 6. Explore all 66 sets in the smallest case.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="lean" href="/p/strong-majority/four-colors/">
+        <div class="tag">Graph theory<time datetime="2026-07-13">13 Jul 2026</time></div>
+        <div><h3>Four colors in the mixed degree-{3, 4} case</h3>
+        <p>A Lean proof that four colors suffice for a strong majority edge-coloring when every vertex has degree 3 or 4 and at most two vertices have degree 3.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="lean" href="/p/strong-majority/">
+        <div class="tag">Graph theory<time datetime="2026-07-11">11 Jul 2026</time></div>
+        <div><h3>Five colors for strong majority edge-coloring</h3>
+        <p>An alternative Lean proof of the five-color theorem for every admissible graph. The project record traces the construction, the AI contributions and the checks on the proof.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="lean" href="/p/elizalde-luo/">
+        <div class="tag">Combinatorics<time datetime="2026-07">Jul 2026</time></div>
+        <div><h3>The Elizalde–Luo pattern-avoidance conjecture</h3>
+        <p>Two proofs of the count for nonnesting permutations avoiding 1132 and 3312, with a Lean 4 formalization for every positive integer <i>n</i>.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="exact" href="/p/no-5-on-a-sphere/">
+        <div class="tag">Discrete geometry<time datetime="2026-06-12">12 Jun 2026</time></div>
+        <div><h3>No five on a sphere · Five grid constructions</h3>
+        <p>Verify our 36-, 38-, 40-, 42- and 44-point sets, then compare the 37-point follow-up on the smallest grid.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="exact" href="/p/sun-46/">
+        <div class="tag">Number theory<time datetime="2026-06-12">12 Jun 2026</time></div>
+        <div><h3>Sun’s sign conjecture at <i>p</i> = 29</h3>
+        <p>Exact computation refutes both sign predictions in Conjecture 4.6(ii). The divisibility claim in part (i) is separate.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="lean" href="/p/borsuk/">
+        <div class="tag">Discrete geometry<time datetime="2026-06-11">11 Jun 2026</time></div>
+        <div><h3>A four-point counterexample to discrete Borsuk Conjecture 3</h3>
+        <p>Four lattice points in the plane refute the published equivalence. The Lean proof and audit identify exactly which claim fails.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="exact" href="/p/wave-1/#pandey">
+        <div class="tag">Graph theory<time datetime="2026-06">Jun 2026</time></div>
+        <div><h3>Pandey’s parity conjecture</h3><p>Two ways of drawing one graph force opposite predictions. Exact computations refute both directions of the conjecture.</p></div>
+        
+      </a>
+      <a class="entry" data-kind="exact" href="/p/graffiti-143-154/">
+        <div class="tag">Spectral graphs<time datetime="2026-06">Jun 2026</time></div>
+        <div><h3>Counterexamples to Graffiti 143 and 154</h3>
+        <p>Explicit graphs refute 143 under both average-distance conventions and 154 under the standard-deviation interpretation.</p></div>
+        
+      </a>
+    </div>
+  </section>
+  <section id="kurkov" class="two"><div><p class="eyebrow">Combinatorics · OEIS A000670</p><h2>Counting ties</h2></div><div><p>Imagine three runners crossing a finish line. Six orders are possible if nobody ties. There are three ways for two to tie for first, three for two to tie for last and one three-way tie. That makes 13 possible finishes.</p><p>The Fubini numbers count these rankings for any number of runners. In 2018 Mikhail Kurkov proposed a formula for them. The <a href="https://oeis.org/A000670">On-Line Encyclopedia of Integer Sequences</a> credits John Erlbacher with the proof.</p><div class="links"><a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/note.pdf">Read the proof</a><a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/checker.py">Inspect the checker</a></div></div></section>
+<section id="papers" class="papers">
+    <div><div class="kicker">Reading room · 2026</div><h2>Papers &amp; notes</h2>
+    <p>Selected preprints, technical notes and earlier manuscripts. The repository includes source files and instructions for checking results.</p>
+    <div class="links"><a href="https://github.com/demonstrandum-research/artifacts">Research repository <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/checker.py">Kurkov checker <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div></div>
+    <div class="bibliography"><a href="https://arxiv.org/pdf/2609.39314"><span>Pairwise sums of four positive integers · with Wouter van Doorn</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/four-colors/main.pdf"><span>Strong majority edge-coloring with four colors</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/five-colors/main.pdf"><span>A new proof of the five-color theorem</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p4-erdos866/paper/draft-866.pdf"><span>Erdős 866 · Earlier results and conjectures</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/elizalde-luo/note.pdf"><span>The Elizalde–Luo pattern-avoidance conjecture</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/no5sphere-record/note.pdf"><span>No five on a sphere · C(13) ≥ 36</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/borsuk/note.pdf"><span>A counterexample to discrete Borsuk Conjecture 3</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/graffiti-143-154/note.pdf"><span>Counterexamples to Graffiti 143 and 154</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/sun-46/note.pdf"><span>Sun’s Conjecture 4.6(ii)</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/note.pdf"><span>Kurkov’s conjecture on the Fubini numbers</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+</div>
+  </section>
+  </div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+<script>
+const el=s=>document.querySelector(s);
+el('.filters').hidden=false;
+document.querySelectorAll('.filters button').forEach(button => {
+  button.onclick=()=>{
+    const kind = button.dataset.filter;
+    document.querySelectorAll('.filters button').forEach(b => b.setAttribute('aria-pressed',b===button));
+    document.querySelectorAll('.entry').forEach(row => row.hidden=kind!=='all' && row.dataset.kind!==kind);
+    el('#count').textContent=document.querySelectorAll('.entry:not([hidden])').length+' projects shown';
+  };
+});
+
+document.querySelector('[data-filter="all"]').click();
+</script>
+</body></html>

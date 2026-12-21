@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One Erdős problem. Three conjectures · Erlbacher Research</title>
+<link rel="canonical" href="https://demonstrandum-research.org/p/erdos-866/">
+<meta name="description" content="Explore Erlbacher’s Fibonacci construction, the joint van Doorn–Erlbacher preprint and reported solutions to three variants of Erdős problem 866.">
+<meta property="og:title" content="One Erdős problem. Three conjectures · Erlbacher Research">
+<meta property="og:description" content="Explore Erlbacher’s Fibonacci construction, the joint van Doorn–Erlbacher preprint and reported solutions to three variants of Erdős problem 866.">
+<meta property="og:url" content="https://demonstrandum-research.org/p/erdos-866/">
+<meta property="og:site_name" content="Erlbacher Research">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@graph":[
+    {"@type":"Organization","@id":"https://demonstrandum-research.org/#firm","name":"Erlbacher Research","url":"https://demonstrandum-research.org/","email":"john@demonstrandum-research.org","sameAs":["https://github.com/demonstrandum-research"],"founder":{"@id":"https://orcid.org/0009-0003-6851-4139"}},
+    {"@type":"Person","@id":"https://orcid.org/0009-0003-6851-4139","name":"John Erlbacher","jobTitle":"Founder and Research Director","worksFor":{"@id":"https://demonstrandum-research.org/#firm"},"url":"https://demonstrandum-research.org/about/"},
+    {"@type":"WebSite","name":"Erlbacher Research","alternateName":"Demonstrandum","url":"https://demonstrandum-research.org/","publisher":{"@id":"https://demonstrandum-research.org/#firm"}},
+    {"@type":"ScholarlyArticle","headline":"The cardinality of a set containing the pairwise sums of four positive integers","author":[{"@type":"Person","name":"Wouter van Doorn"},{"@id":"https://orcid.org/0009-0003-6851-4139"}],"datePublished":"2026-09-30","creativeWorkStatus":"Preprint","url":"https://arxiv.org/abs/2609.39314","identifier":"arXiv:2609.39314"},
+    {"@type": "ScholarlyArticle", "headline": "The eventual value of h₄, and improved bounds for the Choi–Erdős–Szemerédi pairwise-sums problem (Erdős #866)", "url": "https://github.com/demonstrandum-research/artifacts/blob/ec4b50507451094cd0e3710ceb9d9f1838aa58a0/problems/p4-erdos866/paper/draft-866.pdf", "author": {"@id": "https://orcid.org/0009-0003-6851-4139"}, "datePublished": "2026-07-08", "creativeWorkStatus": "Research draft"}
+  ]
+}
+</script><style>
+.kicker,.meta,.idx{color:var(--red)}
+.banner{display:flex;align-items:baseline;justify-content:space-between;gap:8px 24px;padding:18px 0 0;color:var(--soft);font-size:.9rem;flex-wrap:wrap}
+.banner b{color:var(--ink);font-weight:600}
+.banner a{text-decoration:underline;text-underline-offset:3px;text-decoration-color:#a6a7a0}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:5%;align-items:center;padding:54px 0 60px}
+.meta{gap:8px 14px}
+.meta time{color:var(--soft);border-left:1px solid var(--line);padding-left:14px}
+h1{font-size:clamp(2.75rem,4.85vw,4.15rem);letter-spacing:-.05em;line-height:1.02;margin:18px 0}
+h1 em{color:var(--red);font-weight:400}
+.by{font-size:.97rem;font-weight:550;margin-bottom:20px}
+.by a{border-bottom:1px solid #afaea4}
+.summary{font:1.2rem/1.5 var(--serif);max-width:50ch;color:#34464c}
+.nowrap{white-space:nowrap}
+.links{margin-top:26px;gap:14px 22px}
+.links a,.inline{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.links .primary{display:inline-block;padding:11px 18px;background:var(--ink);color:#fff;border-radius:3px;text-decoration:none}
+.links .primary:hover{background:var(--red);color:white;text-decoration:none}
+.paper-name{font-size:.86rem;margin-top:19px;color:var(--soft);max-width:59ch;line-height:1.5}
+.paper-name cite{font-family:var(--serif);font-size:.99rem}
+.board{background:#172e36;color:#f8f4ea;padding:20px 24px 22px;border-radius:4px}
+.cap{color:#cee0df;font-size:.72rem;gap:5px}
+.diagram{width:100%;display:block;margin:4px auto;max-height:294px}
+.diagram text{text-anchor:middle;dominant-baseline:central;font:18px var(--mono);fill:#fff8e9}
+.diagram .sums text{stroke:#172e36;stroke-width:10;paint-order:stroke;stroke-linejoin:round}
+.diagram .nodes circle{fill:var(--peach);stroke:#172e36;stroke-width:6}
+.diagram .nodes text{font-size:22px;fill:#182d34;font-weight:bold}
+.setline{text-align:center;color:#e6eeeb;font:clamp(.72rem,1.15vw,.95rem)/1.4 var(--mono);margin:3px 0 16px}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:15px;border-top:1px solid #466067;padding-top:14px;font-size:.86rem;color:#ebf1ee}
+figcaption span{color:var(--peach)}
+.controls{gap:6px;flex-wrap:nowrap}
+button{font:inherit;color:inherit;cursor:pointer;background:transparent}
+.controls button{width:36px;height:36px;font-size:20px;border:1px solid #779194;border-radius:50%}
+.controls button:hover{background:#294952}
+[hidden]{display:none!important}
+@media(max-width:940px){
+ .hero{grid-template-columns:1fr 1fr;gap:4%}.board{padding:16px}.band{grid-template-columns:1fr 2fr}.band>a{grid-column:2}.entry{grid-template-columns:140px 1fr 26px}
+ .links{gap:12px 17px}.nav{gap:16px}.setline{font-size:.73rem}
+}
+@media(max-width:790px){
+ .wrap{max-width:620px}.top{padding:18px 0;gap:16px}.logo{font-size:1.65rem}.logo svg{width:32px;height:32px}
+ .nav{font-size:.84rem;gap:10px 20px}.banner{font-size:.83rem;gap:4px}.hero{grid-template-columns:1fr;gap:30px;padding:40px 0}
+ h1{font-size:clamp(2.55rem,8.8vw,3.5rem)}.board{padding:20px}.band,.profile{grid-template-columns:1fr;gap:16px}.band>a{grid-column:auto}.profile{gap:34px}
+ .index{padding:42px 0}.entry{grid-template-columns:1fr 24px;gap:8px}.entry .tag{grid-column:1/-1}.tag time{display:inline;margin-left:14px}
+ .row-head{gap:16px;padding-bottom:16px}.filters button{padding:5px 8px}.setline{font-size:clamp(.67rem,2.9vw,.9rem)}.people{font-size:.86rem;gap:12px 18px}
+}
+@media(max-width:430px){.board{padding:14px}.summary{font-size:1.13rem}.nav{gap:8px 16px}.cap{font-size:.65rem}.filters{gap:3px}.filters button{font-size:.8rem}.links{font-size:.85rem;gap:13px}.links .primary{padding:11px 13px}.hero{padding-top:32px}figcaption{font-size:.79rem;gap:7px}.controls button{width:33px;height:33px}}
+details{margin-top:12px;color:var(--soft);font-size:.89rem}
+summary{cursor:pointer;color:var(--red);font-weight:550}
+details p{margin-top:8px}
+a svg[width="12"]{margin-left:5px;vertical-align:0}
+@media(max-width:360px){.links{gap:10px;font-size:.81rem}.links .primary{padding-inline:9px}}
+.hero{gap:4.5%;grid-template-columns:1fr 1fr}
+.lead{padding:45px 0 50px}
+.lead h1{font-size:clamp(2.6rem,4.8vw,4.27rem);letter-spacing:-.058em;line-height:1.03;margin:22px 0}
+.summary{font-size:clamp(1.17rem,1.6vw,1.4rem);line-height:1.42}
+.explain,.dispatch p,.follow p,.case p,.papers p{font-size:.96rem;line-height:1.65;color:var(--soft);margin:15px 0 0}
+.explain{max-width:55ch}
+#feature{margin:12px 0;font-size:clamp(2.25rem,3.95vw,3.45rem);line-height:1.04}
+#feature em{color:var(--red)}
+#erdos{padding-bottom:35px}
+.fibonacci{background:#112f38;padding:20px 24px 16px;border-radius:5px;color:#f6f3ea}
+.fibonacci .cap span:first-child{color:#ffc295}
+.fibonacci svg{width:100%;display:block;margin:9px auto;max-height:326px}
+.fibonacci text{font:18px var(--mono);text-anchor:middle;dominant-baseline:central;fill:#fffdfa}
+.fibNodes circle{fill:#b5e0d9;stroke:#112f38;stroke-width:4}
+.fibNodes text{font-size:21px;fill:#102f37;font-weight:bold}
+.fibEdges line{stroke:#93b9bf;stroke-width:1.4}
+.fibEdges .missing{stroke:#ffa76a;stroke-width:3.6}
+.fibLabels text{paint-order:stroke;stroke:#112f38;stroke-width:10px;stroke-linejoin:round}
+.fibLabels .missing{fill:#ffb87f;font-weight:bold;font-size:22px}
+.fibRow,.fibRow div{display:flex;gap:8px;align-items:center}
+.fibRow{border-top:1px solid #496971;padding-top:14px;gap:16px}
+.fibRow span{font:12px var(--mono);letter-spacing:.06em;color:#cae4e4;text-transform:uppercase}
+.fibRow div{flex:1}
+.fibRow button{padding:9px 0;border-radius:4px;border:1px solid #719399;flex:1;font:15px var(--mono)}
+.fibRow button[aria-pressed=true]{background:#ffbc89;color:#132e35;border-color:#ffbc89;font-weight:bold}
+.fibRow button:hover{border-color:#ffc295}
+.fibonacci output{font-size:.85rem;text-align:center;color:#e0eeec;display:block;margin-top:12px}
+.lead h1{font-size:clamp(2.5rem,4.63vw,4.05rem)}
+.ledger,.geo{border-top:1px solid var(--ink)}
+.ledger{padding:40px 0 30px;border-bottom:1px solid var(--ink)}
+.ledgerTop{display:grid;grid-template-columns:1fr 1fr;gap:4.5%;align-items:center}
+.ledgerTop h2{margin-top:10px;font-size:clamp(2rem,3.2vw,2.62rem)}
+.ledger p{color:var(--soft);font-size:.95rem;line-height:1.65}
+.lineage{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:34px 0 25px}
+.lineage article{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column}
+.lineage h3{font-size:1.8rem;letter-spacing:-.03em;margin:10px 0}
+.lineage p{margin-bottom:17px}
+.lineage a,.fibNote a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.lineage article>a{font-size:.91rem;font-weight:600;margin-top:auto;text-decoration:none}
+.lineage article>a:hover{text-decoration:underline}
+.fibNote{border-top:1px solid var(--line);padding-top:20px}
+.fibNote p{max-width:82ch;margin:16px auto}
+#erdos{padding:48px 0}
+.geo h2{font-size:clamp(2.4rem,4.38vw,3.9rem);margin:13px 0;letter-spacing:-.055em;line-height:1.06}
+.geo h2 em{color:var(--red)}
+.case{border-top:0}
+sup{line-height:0}
+@media(max-width:1000px){.nav{gap:10px 15px;font-size:.84rem}.lineage{gap:3%}.lineage .kicker{font-size:.68rem}.fibRow,.fibRow div{gap:6px}.fibonacci{padding:15px}.fibRow span{display:none}}
+@media(max-width:790px){.ledgerTop,.lineage{grid-template-columns:1fr;gap:20px}.ledger{padding:28px 0}.lead h1{font-size:clamp(2.15rem,10.7vw,3.98rem)}.geo h2{font-size:clamp(2rem,9.4vw,3.7rem)}.lineage{margin-top:24px}.lineage p{margin-bottom:10px}.lineage h3{font-size:1.6rem}#erdos{padding:35px 0}.banner span{line-height:1.7}.nav{gap:8px 14px}}
+@media(max-width:480px){.fibonacci{padding:13px}.fibonacci svg{margin:12px 0}.fibonacci output{font-size:.8rem}.fibRow button{font-size:14px;min-height:38px}.nav{font-size:.8rem}.nav a:nth-child(4){display:none}.banner .sep{display:none}.nav a:last-child{display:block}.banner b{display:block;font-size:.88rem}.banner span{font-size:.78rem}.lead .explain{font-size:.92rem}.lead .links{margin-top:20px}.lead h1{font-size:10.75vw}.lead .links{font-size:.79rem}}
+.feature .hero{display:grid;grid-template-columns:1fr 1fr;gap:5%;align-items:center;padding-block:3.6rem}
+.feature .lead h1{margin:1.2rem 0;font-size:clamp(2.6rem,4.7vw,4.35rem)}
+.feature .meta,.kicker,.cap{font:.85rem/1.55 var(--mono);text-transform:uppercase;letter-spacing:.04em}
+.meta,.kicker{color:var(--rust)}.meta,.cap,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:.5rem}
+.cap{justify-content:space-between}.feature .links{gap:1.1rem;font-size:.92rem}
+.feature .by{margin-bottom:1rem}.feature .summary{font-size:1.35rem;line-height:1.43}
+.feature .explain,.feature .paper-name,.feature .explain+.explain{margin-top:1rem}
+.feature .links a{color:var(--rust)}.feature .links .primary{color:white}
+.feature button{border:1px solid #729596}.feature .controls button{width:38px;height:38px;font-size:20px;border-radius:50%}.feature .controls{gap:.35rem;flex-wrap:nowrap}
+.feature .ledger p{font-size:1rem}.feature .lineage h3{margin:.5rem 0}
+.feature .lineage p{margin-bottom:1rem}.feature .fibNote p{margin:1rem 0}.feature .fibNote summary,.feature details summary{color:var(--rust);font-weight:550}
+.feature .recordnote{color:var(--soft);max-width:78ch}.feature .by a{border:none}.feature .more{margin-top:2rem}
+.feature .board,.feature .fibonacci{margin:0}
+.feature .setline{margin:6px 0 14px}.feature figcaption button{color:white}
+.feature .fibonacci button{font:1rem var(--mono);color:#fff}
+.feature .fibonacci button[aria-pressed=true]{color:var(--ink);background:#ffbc89}
+@media(max-width:880px){.feature .hero{grid-template-columns:1fr;gap:2rem;padding-block:2.6rem}.feature .hero figure{width:100%}.feature .lead h1{font-size:clamp(2.4rem,8.8vw,4rem)}.feature .cap{font-size:.78rem}.feature #feature{font-size:2.38rem}}
+@media(max-width:480px){.feature .cap{font-size:.72rem}.feature .summary{font-size:1.2rem}.feature .setline{font-size:.83rem}.feature .controls button{width:30px;height:34px}.feature .diagram{max-height:220px}}
+
+</style></head>
+<body class="feature" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main"><div class="wrap"><article class="hero lead" aria-labelledby="bigtitle">
+    <div>
+      <div class="meta">Demonstrandum · Erdős problem 866</div>
+      <h1 id="bigtitle">One Erdős problem.<br><em>Three conjectures.</em></h1>
+      <p class="summary">John Erlbacher proposed three answers to variations of a question about sums. The surprise in the third answer was a familiar sequence.</p>
+      <p class="explain">Try the Fibonacci case. Take all 13 odd numbers from 1 to 26, then add 2, 4, 6, 10, 16 and 26, twice the Fibonacci numbers. No five distinct positive integers have all ten of their pairwise sums in this set.</p>
+      <p class="explain"><strong>Add any one of the seven missing numbers.</strong> A solution appears. Try 20 to make all ten sums different. The dots show the five integers. The lines show their sums.</p>
+      <div class="links"><a class="primary" href="#conjectures">Follow the three results</a><a href="https://github.com/demonstrandum-research/artifacts/blob/ec4b50507451094cd0e3710ceb9d9f1838aa58a0/problems/p4-erdos866/paper/draft-866.pdf">July manuscript · §9.3</a></div>
+    </div>
+    <figure class="fibonacci" aria-label="Explore Erlbacher’s Fibonacci construction at n equals 13">
+      <div class="cap"><span>Conjecture C3 &nbsp; / &nbsp; n = 13</span><span>19 20 numbers</span></div>
+      <svg viewBox="0 0 470 320" role="img" aria-labelledby="fiveTitle">
+        <title id="fiveTitle">Adding 8 allows the integers 1, 2, 3, 4 and 5. Their sums are 3, 4, 5, 6, 5, 6, 7, 7, 8 and 9.</title>
+        <defs><pattern id="paperDots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".8" fill="#4d7179"/></pattern></defs>
+        <rect width="470" height="320" fill="url(#paperDots)"/>
+        <g class="fibEdges"><line x1="235" y1="32" x2="405" y2="131"/><line x1="235" y1="32" x2="340" y2="285"/><line x1="235" y1="32" x2="130" y2="285"/><line x1="235" y1="32" x2="65" y2="131"/><line x1="405" y1="131" x2="340" y2="285"/><line x1="405" y1="131" x2="130" y2="285"/><line x1="405" y1="131" x2="65" y2="131"/><line x1="340" y1="285" x2="130" y2="285"/><line x1="340" y1="285" x2="65" y2="131" class="missing"/><line x1="130" y1="285" x2="65" y2="131"/></g>
+        <g class="fibLabels"><text x="320.0" y="81.5">3</text><text x="314.3" y="223.0">4</text><text x="155.7" y="223.0">5</text><text x="150.0" y="81.5">6</text><text x="372.5" y="208.0">5</text><text x="338.4" y="168.3">6</text><text x="235.0" y="131.0">7</text><text x="235.0" y="285.0">7</text><text x="129.6" y="167.2" class="missing">8</text><text x="97.5" y="208.0">9</text></g>
+        <g class="fibNodes"><circle cx="235" cy="32" r="23"/><text x="235" y="32">1</text><circle cx="405" cy="131" r="23"/><text x="405" y="131">2</text><circle cx="340" cy="285" r="23"/><text x="340" y="285">3</text><circle cx="130" cy="285" r="23"/><text x="130" y="285">4</text><circle cx="65" cy="131" r="23"/><text x="65" y="131">5</text></g>
+      </svg>
+      <div class="fibRow" hidden><span>Add</span><div role="group" aria-label="Choose the added number"><button type="button" aria-pressed="true" data-number="8">8</button><button type="button" aria-pressed="false" data-number="12">12</button><button type="button" aria-pressed="false" data-number="14">14</button><button type="button" aria-pressed="false" data-number="18">18</button><button type="button" aria-pressed="false" data-number="20">20</button><button type="button" aria-pressed="false" data-number="22">22</button><button type="button" aria-pressed="false" data-number="24">24</button></div></div>
+      <output id="fibReport" aria-live="polite">Adding 8 gives 43 possible sets of five integers.</output>
+    </figure>
+  </article>
+  <section class="ledger" id="conjectures" aria-labelledby="ledgerTitle">
+    <div class="ledgerTop">
+      <div><div class="kicker">July – December 2026</div><h2 id="ledgerTitle">Where the conjectures led</h2></div>
+      <p>Start with numbers chosen from 1 to 2<i>n</i>. How many must you choose to guarantee they contain every pairwise sum of a given number of distinct integers? The integers themselves can lie outside your set. Changing one condition changes the answer.</p>
+    </div>
+    <div class="lineage">
+      <article id="c1">
+        <div class="kicker">C1 · Four positive integers</div>
+        <h3>Exactly <i>n</i> + 4</h3>
+        <p>Our July proof established the formula for <i>n</i> ≥ 331,777. In September, Wouter van Doorn and John Erlbacher settled the full range from <i>n</i> = 6 in a <a href="https://arxiv.org/abs/2609.39314">joint preprint</a>. The argument is formalized in Lean.</p>
+        <a href="#erdos">Explore the four-integer case</a>
+      </article>
+      <article id="c2">
+        <div class="kicker">C2 · Five integers of any sign</div>
+        <h3>Still <i>n</i> + 4</h3>
+        <p><a href="https://aixiv.online/abs/2609.03148">Boyang Hu</a> built on §10 of Erlbacher’s draft to report a proof for <i>n</i> ≥ 2<sup>64</sup>. <a href="https://aixiv.online/abs/2611.02994">Bennet Luis Koch</a> reported the bound from 94,000. In December, van Doorn gave a proof for every <i>n</i> ≥ 15, the proposed cutoff.</p>
+        <a href="https://github.com/Woett/Mathematical-shorts/blob/0a1ffe91acb18d54a2356c08f6886888c77a6e34/The%20cardinality%20of%20a%20set%20containing%20the%20pairwise%20sums%20of%20five%20integers.pdf">Read van Doorn’s note</a>
+      </article>
+      <article id="c3">
+        <div class="kicker">C3 · Five positive integers</div>
+        <h3><i>n</i> + 1 + a Fibonacci count</h3>
+        <p>Erlbacher proved a lower bound of <i>n</i> + 1 plus the number of distinct positive Fibonacci numbers up to <i>n</i>. <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/">Cinna Davis</a> reports a matching upper bound for every <i>n</i> ≥ 13. The <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/review/">verification record</a> describes the exhaustive checks and the outstanding mathematical review.</p>
+        <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/proof/">Read Davis’s proof</a>
+      </article>
+    </div>
+    <details class="fibNote" open><summary>Why Fibonacci numbers appear, and what happens if all ten sums must differ</summary>
+      <p>Among five integers, at least three share a parity. Call them <i>x</i> &lt; <i>y</i> &lt; <i>z</i>. Their three pairwise sums are even. Halving the sums gives <i>a</i> &lt; <i>b</i> &lt; <i>c</i> with <i>a</i> + <i>b</i> − <i>c</i> = <i>x</i> &gt; 0. Three distinct Fibonacci values can never do that. The two smaller ones add to at most the largest.</p>
+      <p>So we can keep every odd number and double the Fibonacci values without creating a solution. Could a larger set do the same by trading odd numbers for evens? That was <a href="https://aixiv.online/problems/erlbachers-fibonacci-conjecture">Erlbacher’s Fibonacci conjecture</a>. Davis’s <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/prior-art/">account of the prior work</a> separates the construction from the matching upper bound.</p>
+      <p>In a <a href="https://aixiv.online/abs/2612.04327">separate December preprint</a>, Koch reports the same threshold for <i>n</i> ≥ 9,227,465 even when the ten sums must be distinct. In the small example above, try adding 20 to see ten different sums.</p>
+    </details>
+  </section>
+  <article id="erdos" class="hero" aria-labelledby="feature">
+    <div>
+      <div class="meta">Erdős 866 · Preprint <time datetime="2026-09-30">30 Sep 2026</time></div>
+      <h2 id="feature">The sharp constant is <em>four.</em></h2>
+      <p class="by">Wouter van Doorn &amp; <a href="/about/">John Erlbacher</a></p>
+      <p class="summary">For the four-positive-integer case of Erdős problem 866, van Doorn first sketched a bound of 3,166. The bound fell to 2,270, then to 4 for large sets. Our joint paper proves that 4 is enough for every <i>n</i> ≥ 6 and 3 can fail.</p><p class="explain">For every <span class="nowrap"><i>n</i> ≥ 6</span>, any <span class="nowrap"><i>n</i> + 4</span> numbers chosen from {1, …, 2<i>n</i>} contain all six pairwise sums of some four distinct positive integers.</p>
+      <div class="links"><a class="primary" href="https://arxiv.org/abs/2609.39314v1">Read preprint<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://arxiv.org/pdf/2609.39314">PDF<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://github.com/Woett/Lean-files/blob/main/ErdosProblem866h4.lean">Lean 4 proof<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+      <p class="paper-name"><cite>The cardinality of a set containing the pairwise sums of four positive integers</cite> · arXiv:2609.39314</p>
+      <details><summary>How AI contributed to the proof</summary><p>Claude and Harmonic’s Aristotle developed and formalized the argument. Van Doorn and Erlbacher studied the formal proof and wrote the paper. <a class="inline" href="https://arxiv.org/html/2609.39314v1#S2">Read the authors’ account</a>.</p></details>
+    </div>
+    <figure class="board">
+      <div class="cap"><span>Pairwise sums &nbsp; / &nbsp; n = 6</span><span id="position">Example</span></div>
+      <svg class="diagram" viewBox="0 0 440 288" role="img" aria-labelledby="diagram-title">
+        <title id="diagram-title">Four integers 1, 2, 4 and 8 with their six pairwise sums</title>
+        <defs><pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r=".9" fill="#466069"/></pattern></defs>
+        <rect width="440" height="288" fill="url(#dots)"/>
+        <g stroke="#567079" stroke-width="1" fill="none" stroke-dasharray="3 5">
+          <circle cx="220" cy="172" r="138"/><circle cx="220" cy="172" r="78"/><path d="M220 0V288M0 241H440"/>
+        </g>
+        <path d="M220 34 66 241H374L220 34V172L66 241M220 172 374 241" stroke="#e6e8de" stroke-width="1.7" fill="none"/>
+        <g class="sums"><text x="143" y="137">3</text><text x="297" y="137">5</text><text x="220" y="103">9</text><text x="220" y="241">6</text><text x="143" y="207">10</text><text x="297" y="207">12</text></g>
+        <g class="nodes">
+          <circle cx="220" cy="34" r="24"/><text x="220" y="34">1</text>
+          <circle cx="66" cy="241" r="24"/><text x="66" y="241">2</text>
+          <circle cx="374" cy="241" r="24"/><text x="374" y="241">4</text>
+          <circle cx="220" cy="172" r="24"/><text x="220" y="172">8</text>
+        </g>
+      </svg>
+      <p class="setline" id="sample">A = {1, 2, 3, 5, 6, 7, 9, 10, 11, 12}</p>
+      <figcaption><div><span>Nodes</span> show four integers.<br>Edges show their sums in A.</div>
+        <div class="controls" hidden><button type="button" aria-label="Previous set">←</button><button type="button" aria-label="Next set">→</button></div>
+      </figcaption>
+      <span class="sr" id="announce" aria-live="polite"></span>
+    </figure>
+  </article>
+  <p class="recordnote">This is the first of the three questions. Use the controls to try every way of choosing ten numbers from twelve. The six lines show where the sums land, even when some of the original four integers are missing from the chosen set.</p><aside class="more"><div>Independent work</div><a href="/about/#follow-up">How other researchers took up the five-integer questions</a></aside></div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+<script>
+
+'use strict';
+// For n = 6 there are 66 subsets of size ten. Prefer examples with six distinct sums.
+const numbers = Array.from({length:12}, (_,i) => i+1);
+const pairs = [[0,1],[0,2],[0,3],[1,2],[1,3],[2,3]];
+const sumsOf = b => pairs.map(([i,j]) => b[i]+b[j]);
+const candidates = [];
+for (let a=1; a<=9; a++)
+  for (let b=a+1; b<=10; b++)
+    for (let c=b+1; c<=11; c++)
+      for (let d=c+1; c+d<=12; d++) candidates.push([a,b,c,d]);
+candidates.sort((u,v) => new Set(sumsOf(v)).size - new Set(sumsOf(u)).size);
+const examples = [];
+for (const i of numbers) for (const j of numbers) if (i<j) {
+  const set = numbers.filter(x => x!==i && x!==j);
+  const choices = candidates.filter(b => sumsOf(b).every(x => set.includes(x)));
+  const points = (i===4 && j===8) ? [1,2,4,8] : choices[examples.length % Math.min(choices.length,3)];
+  examples.push({set, points});
+}
+const first = examples.findIndex(e => !e.set.includes(4) && !e.set.includes(8));
+examples.push(...examples.splice(0,first));
+const el = s => document.querySelector(s);
+let position = 0;
+function showExample(delta) {
+  position = (position+delta+examples.length)%examples.length;
+  const {set,points} = examples[position];
+  const sums = sumsOf(points);
+  document.querySelectorAll('.nodes text').forEach((v,i) => v.textContent=points[i]);
+  document.querySelectorAll('.sums text').forEach((v,i) => v.textContent=sums[i]);
+  el('#sample').textContent = 'A = {'+set.join(', ')+'}';
+  el('#position').textContent = 'Set '+(position+1)+' / '+examples.length;
+  el('#diagram-title').textContent = 'Integers '+points.join(', ')+'. Pairwise sums '+sums.join(', ')+'.';
+  if (delta) el('#announce').textContent = [el('#position'),el('#sample'),el('#diagram-title')].map(t=>t.textContent).join('. ');
+}
+showExample(0);
+el('.controls').hidden=false;
+document.querySelectorAll('.controls button').forEach((b,i) => b.onclick=()=>showExample(i===0?-1:1));
+
+(()=>{
+ const q=s=>document.querySelector('.fibonacci '+s);
+ const qa=s=>[...document.querySelectorAll('.fibonacci '+s)];
+ const allowed=new Set([2,4,6,10,16,26]);
+ for(let k=1;k<26;k+=2)allowed.add(k);
+ const buttons=qa('button');
+ // Enumerate increasing positive quintuples. The two largest must sum to at most 26.
+ function choose(button){
+  const added=Number(button.dataset.number);
+  const ok=(x,y)=>allowed.has(x+y)||x+y===added;
+  let total=0,example;
+  for(let a=1;a<=10;a++)
+   for(let b=a+1;b<=11;b++)if(ok(a,b))
+    for(let c=b+1;c<=12;c++)if(ok(a,c)&&ok(b,c))
+     for(let d=c+1;d<=12;d++)if(ok(a,d)&&ok(b,d)&&ok(c,d))
+      for(let e=d+1;d+e<=26;e++)if(ok(a,e)&&ok(b,e)&&ok(c,e)&&ok(d,e)){
+       if(!example)example=[a,b,c,d,e];
+       total++;
+      }
+  const sums=[];
+  example.forEach((x,i)=>example.slice(i+1).forEach(y=>sums.push(x+y)));
+  qa('.fibNodes text').forEach((el,i)=>el.textContent=example[i]);
+  qa('.fibLabels text').forEach((el,i)=>{
+   el.textContent=sums[i];el.classList.toggle('missing',sums[i]===added);
+  });
+  qa('.fibEdges line').forEach((el,i)=>el.classList.toggle('missing',sums[i]===added));
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  q('#fiveTitle').textContent='Integers '+example.join(', ')+'. Pairwise sums '+sums.join(', ')+'.';
+  q('#fibReport').textContent='Adding '+added+' gives '+total+' possible sets of five integers.';
+ }
+ buttons.forEach(button=>button.onclick=()=>choose(button));
+ choose(buttons[0]);q('.fibRow').hidden=false;
+})();
+
+
+</script>
+</body></html>
