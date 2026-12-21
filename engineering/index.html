@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>What can a sensor miss? · Erlbacher Research</title>
+<link rel="canonical" href="https://demonstrandum-research.org/engineering/">
+<meta name="description" content="Try a model of three ingredients and see how measurement error changes which mixtures an instrument can distinguish.">
+<meta property="og:title" content="What can a sensor miss? · Erlbacher Research">
+<meta property="og:description" content="Try a model of three ingredients and see how measurement error changes which mixtures an instrument can distinguish.">
+<meta property="og:url" content="https://demonstrandum-research.org/engineering/">
+<meta property="og:site_name" content="Erlbacher Research">
+<meta property="og:type" content="article">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
+<style>
+.bench,.answers{display:grid;grid-template-columns:1fr 1fr;gap:7%;align-items:center;padding:4.5rem 0}
+.feature h1{font-size:clamp(3.2rem,6vw,5.9rem);margin:.24em 0 .35em}
+h1 em{color:var(--rust)}
+.feature p+p{margin-top:1rem}.deck{font:1.65rem/1.36 var(--font);letter-spacing:-.025em}
+.machine{background:var(--ink);color:white;padding:clamp(1.2rem,3vw,2.6rem);border-radius:4px;font-size:1rem;min-width:0}
+.scale{font: .82rem/1.45 var(--mono);color:#ffc496;letter-spacing:.025em}
+.machine>label{display:block;margin:1.5rem 0 .45rem}
+.machine select{width:100%;font:inherit;background:#20434d;color:white;border:1px solid #a1bdbe;padding:.6rem}
+.range,.legend{display:flex;justify-content:space-between;gap:.35rem;flex-wrap:wrap}
+.range{margin-top:1rem}
+.machine input{width:100%;margin:.5rem 0;accent-color:#ffb783}
+#possibilities{height:150px;display:grid;align-items:end;grid-template-columns:repeat(11,1fr);gap:5px;margin:1rem 0}
+#possibilities div{display:grid;justify-items:center;gap:4px;font: .82rem/1.3 var(--mono)}
+#possibilities i{display:block;width:90%;background:#98d0c9}
+#possibilities div:nth-child(3) i{background:#ffb783}
+.legend{color:#c3e2df;font-size:.82rem}
+#labReport{display:block;margin:1.3rem 0 .8rem;padding-top:1rem;border-top:1px solid #61828c;min-height:6rem}
+.feature #restart{padding:.4rem 0;text-decoration:underline;text-underline-offset:4px;font-size:.92rem}
+.answers,.plan{border-top:1px solid;padding:4.2rem 0;align-items:start}
+.note{color:var(--soft);font-size:.95rem}
+.answers h2,.plan h2{margin-top:.3em}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:2.6rem 0}
+.cols h3{margin-bottom:1rem}
+.cols>div{border-top:1px solid var(--rule);padding-top:1.4rem}
+.plan a{color:var(--rust)}
+@media(max-width:920px){.bench,.answers,.cols{grid-template-columns:1fr;gap:2rem}.bench,.answers,.plan{padding:2.7rem 0}.feature .deck{font-size:1.38rem}.machine{padding:1.1rem}.scale{font-size:.8rem}.cols{margin:2rem 0}.machine select{padding:.4rem}}
+
+</style></head>
+<body class="feature" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/" aria-current="page">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main"><div class="wrap">
+<section class="bench">
+<div><p class="eyebrow">Engineering · Research proposal</p>
+<h1>What can a sensor <em>miss?</em></h1>
+<p class="deck">The hardest test for a measuring instrument is a pair of different liquids that look exactly the same to it.</p>
+<p>Our goal is to measure the composition of a complex liquid at home, often enough to follow changes over time. For each constituent, we want an amount, a margin of error and a clear indication of what the instrument cannot distinguish.</p>
+<p>Start with three ingredients in whole units from zero to ten. Two sensors report <b>A + B = 10</b> and <b>B + C = 10</b>. Eleven mixtures fit those readings. Which third measurement would be worth paying for?</p></div>
+<div class="machine">
+<p class="scale">Mixture simulator &nbsp; / &nbsp; 1,331 candidates</p>
+<label for="sensor">Third measurement</label>
+<select id="sensor"><option value="0">None</option><option value="1">A + 2B + C = 20</option><option value="2">A + C = 4</option></select>
+<div class="range"><label for="error">Tolerance per reading</label><output for="error" id="tol">±0 units</output></div>
+<input type="range" id="error" min="0" max="3" step="1" value="0">
+<div id="possibilities" aria-hidden="true"></div>
+<div class="scale legend"><span>Amount of A</span><span id="key">Bars show possible mixtures</span></div>
+<output id="labReport" aria-live="polite">11 possible mixtures. Both (2, 8, 2) and (8, 2, 8) fit the readings.</output>
+<button id="restart">Reset experiment</button>
+</div>
+</section>
+<section class="answers">
+<div><div class="eyebrow">The hidden variable</div><h2>What did we learn for the extra cost?</h2></div>
+<div><p>With exact readings, the first two measurements tell us A and C are equal. Set A to 2 and the mixture is (2, 8, 2). Set it to 8 and the mixture becomes (8, 2, 8). Both give the same readings.</p><p>The first optional sensor simply adds the two readings. At zero tolerance it rules out nothing. The other sensor measures A + C. If that sum is 4, then A and C must both be 2. That leaves just one answer.</p><p>Increase the tolerance. Even with the more useful sensor, several answers now fit. With noise, a redundant measurement can sometimes help too. The bars count the possible mixtures for each value of A.</p><p class="note">This is a mathematical model with invented units. The readings illustrate a design problem. They are not laboratory data.</p></div></section>
+<section class="plan"><div class="eyebrow">Proposed experiment</div><h2>Designing against the worst case</h2>
+<div class="cols"><div><h3>Find the blind spot</h3><p>Give each proposed instrument the same cost limit and error budget. Search for the two most different compositions it confuses. Report how far apart the amounts can be for every constituent.</p></div>
+<div><h3>Choose a measurement</h3><p>Ask an AI system to propose the cheapest change that distinguishes the pair. Then search again. A fix that works for one pair may leave another pair indistinguishable.</p></div>
+<div><h3>Test on new mixtures</h3><p>Compare the design to a fixed baseline on mixtures held out from the search. Any physical prototype would need reference measurements and repeated trials under drift, noise and interference.</p></div></div>
+<p>We welcome collaborators in analytical chemistry, inverse problems and instrument design. <a href="mailto:john@demonstrandum-research.org?subject=Measurement%20research">Discuss the proposal with John Erlbacher</a>.</p></section>
+</div>
+</main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+<script>
+const get=s=>document.getElementById(s),select=get('sensor'),range=get('error');
+function experiment(){
+ const e=Number(range.value),mode=Number(select.value);
+ get('tol').textContent='±'+e+(e===1?' unit':' units');
+ const bins=Array(11).fill(0);
+ let count=0;
+ for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let c=0;c<=10;c++){
+  if(Math.abs(a+b-10)>e||Math.abs(b+c-10)>e)continue;
+  if(mode===1&&Math.abs(a+2*b+c-20)>e)continue;
+  if(mode===2&&Math.abs(a+c-4)>e)continue;
+  bins[a]++;count++;
+ }
+ const max=Math.max(...bins);
+ get('possibilities').innerHTML=bins.map((n,i)=>'<div title="A = '+i+', '+n+' possible"><span>'+(n||'')+'</span><i style="height:'+100*n/max+'px"></i>'+i+'</div>').join('');
+ const valid=bins.map((n,i)=>n?i:null).filter(i=>i!==null);
+ get('labReport').textContent=count===1?'1 possible mixture out of 1,331. Only (2, 8, 2) survives.':count+' possible mixtures out of 1,331. '+(mode===1&&!e?'This reading just adds the first two together.':valid.length===11?'Every value of A is still possible.':'A can range from '+valid[0]+' to '+valid[valid.length-1]+'.');
+}
+select.onchange=range.oninput=experiment;
+get('restart').onclick=()=>{range.value='0';select.value='0';experiment()};
+experiment();
+
+</script>
+</body></html>
