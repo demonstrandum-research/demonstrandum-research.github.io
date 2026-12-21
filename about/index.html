@@ -3,35 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methods and verification · Demonstrandum</title>
+<title>John Erlbacher · Research methods and engineering · Demonstrandum</title>
 <meta name="description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
 <link rel="canonical" href="https://demonstrandum-research.org/about/">
-<meta property="og:title" content="Methods and verification · Demonstrandum">
+<meta property="og:title" content="John Erlbacher · Research methods and engineering · Demonstrandum">
 <meta property="og:description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demonstrandum-research.org/about/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
 </head>
 <body>
 <header class="masthead">
-  <div class="wrap">
-    <div class="mastrow">
-      <h1 class="brand"><a href="/"><span class="wordmark">Demonstrandum</span><span class="byline">Erlbacher Research &middot; <strong>John Erlbacher</strong></span></a></h1>
-      <nav class="site-nav">
-        <a href="/#research">Research</a>
-        <a href="/about/" aria-current="page">Methods</a>
-      </nav>
-    </div>
+  <div class="wrap mastrow">
+    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
+      </svg>Demonstrandum</a>
+    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
   </div>
 </header>
-
 <main>
   <div class="wrap">
     <p class="crumb"><a href="/">Demonstrandum</a> &middot; Methods</p>
-    <h1 class="page">How Demonstrandum checks a result</h1>
-    <p>Demonstrandum is the AI-assisted mathematics program at Erlbacher Research. <a href="/#john">John Erlbacher</a>, founder and research director, selects problems, directs the work and reviews each claim before release. His research spans graph theory, enumerative combinatorics and number theory.</p>
-
+    <h1 class="page">John Erlbacher</h1>
+    <p class="label">Founder &amp; Research Director · Erlbacher Research</p>
+    <p class="intro">I look for problems where a single construction, proof or counterexample can change what we know. Then I design a way to tell whether we have actually succeeded.</p>
+    <p>I founded Erlbacher Research to pursue difficult problems in mathematics and engineering. I direct Demonstrandum, our AI-assisted mathematics program. I choose the problems, decide which approaches to pursue and take responsibility for the results we release.</p>
+    <p>My work includes the <a href="/#erdos">sharp four-integer result on Erdős problem 866</a> with Wouter van Doorn, a <a href="/p/no-5-on-a-sphere/">record-setting grid construction</a> for AlphaEvolve Problem 60 and <a href="/p/strong-majority/">formal proofs in graph theory</a>.</p>
+    <p class="caption"><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a> &nbsp; · &nbsp; <a href="https://orcid.org/0009-0003-6851-4139">ORCID</a> &nbsp; · &nbsp; <a href="/#papers">Papers and notes</a></p>
     <section id="methods">
       <h2>From conjecture to evidence</h2>
       <p>We start with the exact statement in the source paper. What are its assumptions? Would a counterexample to one version also refute another? We record those distinctions before assigning proof searches, counterexample searches and critical review to AI agents.</p>
@@ -46,10 +45,67 @@
     </section>
 
     <section id="collaboration">
+      <h2>One construction, two verification paths</h2>
+      <p>For strong majority edge-coloring, we split a proof into five increasingly difficult targets. An OpenAI model built the central construction. Harmonic’s Aristotle proved complementary lemmas, including a way to manufacture an auxiliary grouping the argument needed.</p>
+      <p>OpenAI and Anthropic models then produced separate proofs of the remaining checks over that shared construction. Both passed the Lean kernel. With the earlier infrastructure in place, the second confirmation arrived 3 hours and 40 minutes after the decision to attempt the final theorem.</p>
+      <p><a href="/p/strong-majority/two-routes/">Read the original predictions, failed approaches and proof history →</a></p>
+    </section>
+    <section>
       <h2>AI contributions and authorship</h2>
       <p>For the <a href="https://arxiv.org/abs/2609.39314v1">preprint on the four-integer case of Erdős problem 866</a>, Wouter van Doorn and John Erlbacher describe how Claude and Harmonic’s Aristotle developed and formalized the argument. The authors studied that proof and wrote the paper. See <a href="https://arxiv.org/html/2609.39314v1#S2">their account of the process</a> and the <a href="https://github.com/Woett/Lean-files/blob/main/ErdosProblem866h4.lean">final Lean file</a>.</p>
     </section>
 
+    <section id="engineering">
+      <p class="label" style="margin-top:2rem">Engineering · Research proposal</p>
+      <h2 style="margin-top:.5rem">What can a sensor miss?</h2>
+      <p class="intro">Our engineering goal is an inexpensive instrument that can measure the composition of a complex liquid repeatedly at home. We want to know how much of each constituent is present, and how much uncertainty remains.</p>
+      <p>Before building an instrument, we can try to defeat its design. Search for two mixtures with very different compositions that produce indistinguishable readings. Each such pair gives us a concrete reason to change the design.</p>
+      <h3>Try a three-component example</h3>
+      <p>Suppose A, B and C can each take integer amounts from 0 to 10. Two sensors read A + B = 10 and B + C = 10. Both (2, 8, 2) and (8, 2, 8) fit perfectly. Which third reading would tell them apart?</p>
+      <div class="lab" hidden>
+        <label for="sensor">Third measurement</label>
+        <select id="sensor"><option value="0">None</option><option value="1">A + 2B + C = 20</option><option value="2">A + C = 4</option></select>
+        <div id="possibilities" aria-hidden="true"></div>
+        <output id="labReport" aria-live="polite"></output>
+      </div>
+      <style>
+      .lab{background:#162f37;border-radius:5px;color:#f9f6f0;padding:1.4rem;font:15px/1.55 var(--sans)}
+      .lab label{display:block;font:12px var(--mono);text-transform:uppercase;letter-spacing:.07em;color:#ffbf8d}
+      .lab select{display:block;margin:.7rem 0 1.4rem;font:inherit;padding:.65rem;color:white;background:#22444c;border:1px solid #a4babd;width:100%}
+      #possibilities{display:grid;gap:4px;grid-template-columns:repeat(11,1fr);align-items:end}
+      #possibilities div{display:flex;flex-direction:column-reverse;gap:2px;text-align:center;font:12px var(--mono)}
+      #possibilities i{display:block;background:#ffb782}
+      #possibilities i:nth-child(2){background:#91c6c8}
+      #possibilities i:nth-child(3){background:#f6ebcd}
+      #labReport{display:block;margin-top:1rem;border-top:1px solid #526870;padding-top:1rem}
+      </style>
+      <script>
+      (()=>{
+        const s=document.querySelector('#sensor');
+        function updateLab(){
+          const candidates=[];
+          for(let a=0;a<=10;a++)for(let b=0;b<=10;b++)for(let c=0;c<=10;c++){
+            if(a+b!==10||b+c!==10)continue;
+            if(s.value==='1'&&a+2*b+c!==20)continue;
+            if(s.value==='2'&&a+c!==4)continue;
+            candidates.push([a,b,c]);
+          }
+          document.querySelector('#possibilities').innerHTML=Array.from({length:11},(_,i)=>{
+            const abc=candidates.find(x=>x[0]===i);
+            return '<div>'+i+(abc?abc.map(n=>'<i style="height:'+n*6+'px"></i>').join(''):'')+'</div>';
+          }).join('');
+          document.querySelector('#labReport').textContent=candidates.length+(candidates.length===1?' possible mixture out of 1,331. Only (2, 8, 2) survives.':' possible mixtures out of 1,331. '+(s.value==='1'?'This reading just adds the first two together.':'Every value of A is still possible.'));
+        }
+        s.onchange=updateLab;updateLab();document.querySelector('.lab').hidden=false;
+      })();
+      </script>
+      <p class="caption">Each stack represents a possible mixture, with A in orange, B in blue and C in cream. The horizontal axis gives the amount of A. This is a noiseless mathematical example with invented units.</p>
+      <p>Measuring A + 2B + C adds no information because we already know the sum of the first two readings. Measuring A + C gives us a new equation. A reading of 4 determines the mixture uniquely.</p>
+      <h3>The first engineering test</h3>
+      <p>Give competing sensor designs the same cost limit and measurement error budget. Ask an AI system to find the worst ambiguity each design permits, then propose the cheapest change that resolves it. Compare its choices with a fixed baseline on mixtures withheld from the design process. The measure of progress is how far apart two still-indistinguishable compositions can be.</p>
+      <p>Real instruments introduce drift, interference and noise. A physical prototype would need comparisons against reference measurements before any claim of accuracy. We welcome collaborators working on analytical chemistry, inverse problems and instrument design.</p>
+      <p><a href="mailto:john@demonstrandum-research.org">Discuss the project with John Erlbacher →</a></p>
+    </section>
     <section id="verification">
       <h2>Verification</h2>
       <p id="grades"><b>Kernel-checked.</b> The claim is a Lean&nbsp;4 theorem accepted by the Lean kernel, with its axioms audited and no <code>sorry</code>. The project record identifies the declaration, pinned toolchain, dependencies, and axiom report.</p>
@@ -79,7 +135,7 @@
 <footer>
   <div class="wrap">
     <div class="contact">
-      <span>John Erlbacher</span>
+      <strong>John Erlbacher · Erlbacher Research</strong>
       <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
       <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
       <a href="https://github.com/demonstrandum-research">GitHub</a>
