@@ -3,39 +3,32 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elizalde&ndash;Luo Conjecture, Proved in Lean 4 &mdash; Demonstrandum</title>
+<title>Elizalde&ndash;Luo Conjecture, Proved in Lean 4 · Erlbacher Research</title>
 <meta name="description" content="The {1132, 3312} entry of Table 4 of Elizalde &amp; Luo's Pattern avoidance in nonnesting permutations &mdash; that the count is 3&#8319; &minus; 3&middot;2&#8319;&#8315;&sup1; + 1 &mdash; proved for all n and kernel-checked in Lean 4.">
 <link rel="canonical" href="https://demonstrandum-research.org/p/elizalde-luo/">
 <meta property="og:title" content="A Pattern-Avoidance Conjecture of Elizalde and Luo, Proved in Lean 4">
 <meta property="og:description" content="The {1132, 3312} entry of Elizalde and Luo's Table 4 is proved for all n and kernel-checked in Lean 4.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://demonstrandum-research.org/p/elizalde-luo/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
 </head>
-<body>
-<header class="masthead">
-  <div class="wrap mastrow">
-    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
-      </svg>Demonstrandum</a>
-    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
-  </div>
-</header>
-<main>
+<body class="article" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main">
   <div class="wrap">
-    <p class="crumb"><a href="/#research">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Elizalde&ndash;Luo</span></p>
-    <h1 class="page">A Pattern-Avoidance Conjecture of Elizalde and Luo, Proved in Lean 4</h1>
+    <p class="crumb"><a href="/research/">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Elizalde&ndash;Luo</span></p>
+    <h1 class="page">A pattern that held beyond eight</h1>
     <p class="muted small">July 2026 &middot; kernel-checked &middot; not externally refereed</p>
 
     <section>
-      <p class="article-lede"><em>An all-n enumeration turns one entry in a conjecture table into a kernel-checked theorem.</em></p>
+      <p class="intro">Elizalde and Luo checked the first eight cases. We found two proofs that their formula holds for every positive integer, and formalized the result in Lean 4.</p>
       <p>The {1132, 3312} entry in Table 4 of S. Elizalde and A. Luo's <em>Pattern avoidance in nonnesting permutations</em> is proved here for every n &ge; 1 and formalized in Lean&nbsp;4. The result replaces computation through n = 8 with an all-n theorem, supported by two complete proofs: a recurrence and structural count, and an explicit bijection onto a ternary language.</p>
       <p>The table concerns permutations of the multiset {1,1,2,2,&hellip;,n,n} that avoid both patterns under the paper's biconditional containment convention, and cross-references the sequence to OEIS A168583. The paper appeared in 2025 as DMTCS 27:1, Permutation Patterns 2024, paper #13 (arXiv:2412.00336; DOI 10.46298/dmtcs.14885). Its conjecture table was unchanged, and no proof was found in the literature during the June 2026 campaign.</p>
     </section>
 
     <section>
-      <h2>The frozen statement</h2>
+      <h2>The original statement</h2>
       <p>Table 4, headed &ldquo;Further research,&rdquo; prints the row <code>{1132,3312} &amp; 3^n&minus;3&middot;2^{n&minus;1}+1 &amp; A168583</code>, under the preamble &ldquo;All the conjectures have been checked for n up to 8.&rdquo;</p>
       <p>For every n &ge; 1, the number of nonnesting permutations of {1,1,2,2,&hellip;,n,n} avoiding 1132 and 3312 equals 3&#8319; &minus; 3&middot;2&#8319;&#8315;&sup1; + 1.</p>
     </section>
@@ -77,19 +70,11 @@ statement: count = 3&#8319; &minus; 3&middot;2&#8319;&#8315;&sup1; + 1 for every
       <p>The kernel guarantees the formal theorem as stated. The correspondence between the Lean avoider set and the convention in Table 4 is human-checked: the <a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p3-moonshot/elizalde-luo/lean/READING-KIT.md">reading kit</a> compares pinned quotations in the <a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p3-moonshot/elizalde-luo/DEFINITIONS.md">frozen definitions</a> with the formalization and includes a kernel-checked small-n comparison against the paper's data.</p>
       <p>The result has not been externally refereed. The authors were notified privately. Corrections will be logged, dated, and never silent.</p>
     </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="contact">
-      <strong>John Erlbacher · Erlbacher Research</strong>
-      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
-      <a href="https://github.com/demonstrandum-research">GitHub</a>
-    </div>
-    <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
-  </div>
-</footer>
-</body>
-</html>
+  <aside class="more"><div>Read next</div><a href="/research/#kurkov">Counting ties and the Fubini numbers</a></aside>
+</div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+</body></html>
