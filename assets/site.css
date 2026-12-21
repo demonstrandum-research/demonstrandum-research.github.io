@@ -108,3 +108,24 @@ main section{scroll-margin-top:24px}
 main p a, main li a, footer a{text-decoration:underline;text-underline-offset:3px}
 header .brand .wordmark{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em}
 @media(max-width:480px){h1.page{font-size:2rem}.mastrow{gap:12px}.brand .byline{line-height:1.45}}
+
+.masthead .wrap{max-width:74rem}
+.mastrow{align-items:center;padding-block:1.45rem;gap:1rem}
+.mastrow a.brand{display:flex;align-items:center;gap:11px;font:600 30px/1 Georgia,serif;color:var(--ink);letter-spacing:-1.2px;text-decoration:none}
+.brand svg{width:38px;color:var(--accent)}
+nav.site-nav{font:550 .9rem/1.5 var(--sans);text-transform:none;letter-spacing:0;gap:10px 24px;flex-wrap:wrap;padding:0}
+nav.site-nav a{color:var(--ink);border:0;padding:0}
+nav.site-nav a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.label,.caption,.crumb{font: .89rem/1.65 var(--sans);color:var(--ink-soft)}
+.label{color:var(--accent);font:.78rem/1.6 var(--mono);letter-spacing:.045em;text-transform:uppercase}
+.intro{font-size:clamp(1.24rem,2vw,1.45rem);line-height:1.48}
+.caption{margin:1rem 0 1.5rem}
+main h2{font-weight:400;font-size:clamp(1.6rem,4vw,2rem)}
+main section+section{border-top:1px solid var(--rule-soft)}
+main h1.page{font-size:clamp(2.25rem,5vw,3.38rem);letter-spacing:-.045em}
+main{padding-top:3rem}
+section[id]{scroll-margin-top:25px}
+.item{padding:.85rem 1rem}
+.item a{font-family:var(--sans);font-size:.94rem;font-weight:550}
+.item .note{font-size:1rem}
+@media(max-width:590px){.mastrow a.brand{font-size:25px}.brand svg{width:31px}.mastrow{align-items:flex-start;padding-block:1.1rem}nav.site-nav{font-size:.81rem;gap:9px 15px}main{padding-top:1.8rem}th,td{padding:.45rem .28rem}th{font-size:.68rem}}
