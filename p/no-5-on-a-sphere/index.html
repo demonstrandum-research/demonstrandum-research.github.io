@@ -3,56 +3,93 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>C(13) &ge; 36: No 5 on a Sphere &mdash; Demonstrandum</title>
-<meta name="description" content="A 36-point subset of {0,&hellip;,12}&sup3; with no five points on a common sphere or plane, improving the recorded lower bound C(12) &ge; 33 for AlphaEvolve problem 6.60.">
+<title>From 36 to 37 points · AlphaEvolve Problem 60 · Demonstrandum</title>
+<meta name="description" content="John Erlbacher’s record-setting 36-point construction, five published grid certificates and the 37-point follow-up by aeskod. Rotate and verify every set in your browser.">
 <link rel="canonical" href="https://demonstrandum-research.org/p/no-5-on-a-sphere/">
-<meta property="og:title" content="C(13) &ge; 36 for the &quot;No 5 on a Sphere&quot; Grid Problem">
-<meta property="og:description" content="An explicit 36-point certificate establishes C(13) &ge; 36 for AlphaEvolve problem 6.60.">
+<meta property="og:title" content="From 36 to 37 points · No five on a sphere">
+<meta property="og:description" content="Explore six constructions for AlphaEvolve Problem 60. Check every five-point subset with exact arithmetic.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://demonstrandum-research.org/p/no-5-on-a-sphere/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v=4">
+<style>
+.cube{margin:0;position:relative;background:#102c34;color:#eff7f5;padding:19px 21px 16px;border-radius:5px;overflow:hidden;font:14px/1.45 var(--sans);background-image:radial-gradient(ellipse at 50% 42%,#1b404b 0%,#102c34 75%)}
+.cube .plot{width:100%;display:block;max-height:408px;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none}
+.cube .plot:active{cursor:grabbing}
+.cube .plot circle{stroke:#14313a;stroke-width:1.1}
+.cube .plot circle:hover{stroke:white;stroke-width:2}
+.cube .rim,.cube .actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.cube .rim{font:12px/1.4 var(--mono);letter-spacing:.06em;color:#d6e4e4;text-transform:uppercase}
+.cube .rim span:first-child{color:#ffbb89}
+.cube .actions{border-top:1px solid #486269;padding:14px 0 0}
+.cube .spin{display:flex;align-items:center;gap:7px}
+.cube .spin span{font-size:12px;color:#c1d7d9;margin-left:3px}
+.cube button,.cube select{font:500 13px/1.4 var(--sans);color:white;background:#1a3c45;border:1px solid #729397;border-radius:3px;cursor:pointer;padding:8px 10px}
+.cube select{max-width:100%;width:100%;margin-bottom:14px;font-size:15px}
+.cube .spin button{font-size:20px;line-height:1;width:36px;height:36px;padding:0;border-radius:50%}
+.cube button:hover{background:#2f525c}
+.cube .check{background:#ffc092;color:#142f36;border:0;padding:10px 14px;font-weight:650}
+.cube .check:hover{background:#ffddbd}
+.cube output{display:block;font:13px/1.5 var(--mono);color:#b8efce}
+.cube output:not(:empty){padding-top:12px}
+.cube [hidden]{display:none!important}
+@media(max-width:510px){.cube{padding:14px}.cube .rim{font-size:10px}.cube .spin span{display:none}.cube .check{font-size:12px;padding:10px}.cube .plot{min-height:225px}}
+</style>
 </head>
 <body>
 <header class="masthead">
-  <div class="wrap">
-    <div class="mastrow">
-      <h1 class="brand"><a href="/"><span class="wordmark">Demonstrandum</span><span class="byline">Machine-assisted mathematics &middot; <strong>John Erlbacher</strong></span></a></h1>
-      <nav class="site-nav">
-        <a href="/about/">About</a>
-      </nav>
-    </div>
+  <div class="wrap mastrow">
+    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
+        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
+      </svg>Demonstrandum</a>
+    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
   </div>
 </header>
-
 <main>
   <div class="wrap">
-    <p class="crumb"><a href="/">Projects</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>No 5 on a sphere</span></p>
-    <h1 class="page">C(13) &ge; 36 for the &ldquo;No 5 on a Sphere&rdquo; Grid Problem</h1>
-    <p class="muted small">12 June 2026 &middot; dual-checker &middot; not externally refereed</p>
-
-    <section>
-      <p class="article-lede"><em>An explicit 36-point configuration raises the recorded lower bound for the 13 &times; 13 &times; 13 grid.</em></p>
-      <p>This project establishes C(13) &ge; 36 with a centrally symmetric subset of {0,&hellip;,12}&sup3; containing no five points on a common sphere or plane. The certificate improves the inherited bound C(13) &ge; 33 and supplies a directly checkable target for Problem 6.60 in the AlphaEvolve repository; it does not claim that 36 is optimal.</p>
-      <p>The configuration consists of 18 antipodal pairs on pairwise distinct central shells. It is accepted by three independent exact routes &mdash; Python cofactor expansion, Python Bareiss elimination, and Rust &mdash; and by a fourth checker written from scratch by an independent model. A seven-mutant suite exercises the verification boundary.</p>
+    <p class="crumb"><a href="/#research">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>No 5 on a sphere</span></p>
+    <h1 class="page">No five on a sphere</h1>
+    <p class="label">John Erlbacher · June 2026 · Updated 21 December 2026</p>
+    <p class="intro">How many points can you mark in a 13 × 13 × 13 grid before five of them lie on a sphere or a plane? In June, Demonstrandum raised the public lower bound from 33 to 36. In December, a new construction pushed it to 37.</p>
+    <p>The key to our construction is symmetry. Choose a point, reflect it through the center of the cube and keep both. We found 18 pairs, each at a different distance from the center. In the June sets, the lines below connect partners. Rotate the cube to see how they fit together.</p>
+    <section id="explorer">
+    <figure class="cube" aria-label="Interactive lattice construction">
+ <select id="config" aria-label="Choose a construction" hidden><option value="0">36 points · 13³ grid · Demonstrandum</option><option value="1">38 points · 14³ grid · Demonstrandum</option><option value="2">40 points · 15³ grid · Demonstrandum</option><option value="3">42 points · 16³ grid · Demonstrandum</option><option value="4">44 points · 17³ grid · Demonstrandum</option><option value="5">37 points · 13³ grid · aeskod</option></select>
+ <div class="rim"><span id="gridName">36 points · 13³ grid</span><span id="coords">18 antipodal pairs</span></div>
+ <svg class="plot" tabindex="0" role="img" aria-label="36 distinct points in a 13 by 13 by 13 lattice" viewBox="0 0 480 336">
+ <defs>
+ <radialGradient id="amber" cx=".34" cy=".24" r=".8"><stop stop-color="#fff6d5"/><stop offset=".45" stop-color="#ffc287"/><stop offset="1" stop-color="#eb8150"/></radialGradient>
+ <pattern id="field" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M7 7h1" stroke="#93b7bc" stroke-opacity=".3" stroke-width="1.2"/></pattern>
+ </defs>
+ <rect width="480" height="336" fill="url(#field)"/>
+ <g id="space"><path stroke="#8aabae" fill="none" d="M187.5,297.5L187.5,133.1M187.5,297.5L124.1,228.8M187.5,297.5L355.9,271.6M187.5,133.1L187.5,297.5M187.5,133.1L124.1,64.4M187.5,133.1L355.9,107.2M124.1,228.8L187.5,297.5M124.1,228.8L124.1,64.4M124.1,228.8L292.5,202.9M124.1,64.4L187.5,133.1M124.1,64.4L124.1,228.8M124.1,64.4L292.5,38.5M355.9,271.6L187.5,297.5M355.9,271.6L355.9,107.2M355.9,271.6L292.5,202.9M355.9,107.2L187.5,133.1M355.9,107.2L355.9,271.6M355.9,107.2L292.5,38.5M292.5,202.9L124.1,228.8M292.5,202.9L355.9,271.6M292.5,202.9L292.5,38.5M292.5,38.5L124.1,64.4M292.5,38.5L355.9,107.2M292.5,38.5L292.5,202.9"/><circle r="5" cx="182.2" cy="127.4" fill="#ffba82"/><circle r="5" cx="171.6" cy="184.4" fill="#ffba82"/><circle r="5" cx="139.9" cy="109.0" fill="#ffba82"/><circle r="5" cx="124.1" cy="228.8" fill="#ffba82"/><circle r="5" cx="180.4" cy="258.7" fill="#ffba82"/><circle r="5" cx="169.8" cy="206.2" fill="#ffba82"/><circle r="5" cx="138.1" cy="75.9" fill="#ffba82"/><circle r="5" cx="183.8" cy="94.4" fill="#ffba82"/><circle r="5" cx="173.3" cy="233.7" fill="#ffba82"/><circle r="5" cx="224.3" cy="148.3" fill="#ffba82"/><circle r="5" cx="203.2" cy="166.5" fill="#ffba82"/><circle r="5" cx="192.6" cy="114.0" fill="#ffba82"/><circle r="5" cx="227.8" cy="203.2" fill="#ffba82"/><circle r="5" cx="201.4" cy="201.9" fill="#ffba82"/><circle r="5" cx="257.7" cy="286.7" fill="#ffba82"/><circle r="5" cx="247.1" cy="247.8" fill="#ffba82"/><circle r="5" cx="199.5" cy="182.6" fill="#ffba82"/><circle r="5" cx="271.7" cy="229.7" fill="#ffba82"/><circle r="5" cx="208.3" cy="106.3" fill="#ffba82"/><circle r="5" cx="280.5" cy="153.4" fill="#ffba82"/><circle r="5" cx="232.9" cy="88.2" fill="#ffba82"/><circle r="5" cx="222.3" cy="49.3" fill="#ffba82"/><circle r="5" cx="278.6" cy="134.1" fill="#ffba82"/><circle r="5" cx="252.2" cy="132.8" fill="#ffba82"/><circle r="5" cx="287.4" cy="222.0" fill="#ffba82"/><circle r="5" cx="276.8" cy="169.5" fill="#ffba82"/><circle r="5" cx="255.7" cy="187.7" fill="#ffba82"/><circle r="5" cx="306.7" cy="102.3" fill="#ffba82"/><circle r="5" cx="296.2" cy="241.6" fill="#ffba82"/><circle r="5" cx="341.9" cy="260.1" fill="#ffba82"/><circle r="5" cx="310.2" cy="129.8" fill="#ffba82"/><circle r="5" cx="299.6" cy="77.3" fill="#ffba82"/><circle r="5" cx="355.9" cy="107.2" fill="#ffba82"/><circle r="5" cx="340.1" cy="227.0" fill="#ffba82"/><circle r="5" cx="308.4" cy="151.6" fill="#ffba82"/><circle r="5" cx="297.8" cy="208.6" fill="#ffba82"/></g></svg>
+ <div class="actions" hidden>
+ <div class="spin"><button aria-label="Rotate left">↶</button><button aria-label="Rotate right">↷</button><span>Drag to rotate</span></div>
+ <button class="check">Verify 376,992 subsets</button>
+ </div>
+ <output aria-live="polite"></output>
+ </figure>
+    <p class="caption">Choose a set to test its coordinates. Drag the diagram or use the arrow keys. The five June sets are ours. The 37-point set is reconstructed from <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848">aeskod’s nine published seeds</a>.</p>
     </section>
-
-    <section>
-      <h2>The frozen problem</h2>
-      <p>The official problem page states: &ldquo;For n a natural number, let C(n) denote the size of the largest subset of [n]^3 = {1,&hellip;,n}^3 such that no 5 points lie on a sphere or a plane. Obtain upper and lower bounds for C(n) that are as strong as possible.&rdquo;</p>
+    <section id="history">
+    <h2>How the record changed</h2>
+    <p><strong>33 · The starting point.</strong> The <a href="https://google-deepmind.github.io/alphaevolve_repository_of_problems/problems/60.html">AlphaEvolve problem list</a> gave a 33-point set for side length 12. It fits inside a cube of side 13. Our June literature search found no stronger published bound for that grid.</p>
+    <p><strong>36 · June.</strong> John Erlbacher <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4">posted the full construction and checker</a> in Google DeepMind’s AlphaEvolve repository. Claude agents carried out the search and built checkers. OpenAI’s GPT-5.5 independently challenged the result. Anyone can settle the claim with the coordinates and integer arithmetic alone.</p>
+    <p><strong>36 again · August.</strong> Was symmetry necessary? <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/7">Ganador1 reported two equally large configurations</a> without any nontrivial grid symmetry.</p>
+    <p><strong>37 · 17 December.</strong> In a <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848">reply to Erlbacher’s construction</a>, aeskod used a different symmetry. Rotate a quarter turn, then reflect across the horizontal midplane. Starting with nine carefully chosen points gives nine groups of four. The center stays fixed, supplying point number 37.</p>
     </section>
-
-    <section>
-      <h2>The result</h2>
-      <p>For the exhibited set, each of the C(36,5) = 376,992 lifted 5&times;5 determinants with columns [x, y, z, x&sup2;+y&sup2;+z&sup2;, 1] is a nonzero exact integer. The minimum absolute determinant is 2, which certifies the lower bound C(13) &ge; 36.</p>
-      <p>The same checkers accept all six official AlphaEvolve record sets for n = 7,&hellip;,12, so the comparison uses the convention that produced the prior records.</p>
+    <section id="grids">
+    <h2>Five grids in the original release</h2>
+    <p>Our <a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/CONSTRUCTION.md">June construction log</a> included four larger grids. In August, after Ganador1 spotted those files, <a href="https://github.com/milesandmistakes/no-five-sphere-grid-certificates/blob/v1.1.1/PRIOR_ART.md">milesandmistakes independently verified all four</a> and updated the project’s published comparison. At side length 16, our earlier construction had 42 points to their 41. At 14, 15 and 17, the two searches reached the same sizes by different routes.</p>
+    <table><thead><tr><th>Side</th><th>Points</th><th>Subsets tested</th><th>Data</th></tr></thead><tbody><tr><td>0</td><td>36</td><td>376,992</td><td><a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/cert_n0_m36.json" aria-label="Coordinates for grid 0">JSON <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></td></tr><tr><td>1</td><td>38</td><td>501,942</td><td><a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/cert_n1_m38.json" aria-label="Coordinates for grid 1">JSON <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></td></tr><tr><td>2</td><td>40</td><td>658,008</td><td><a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/cert_n2_m40.json" aria-label="Coordinates for grid 2">JSON <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></td></tr><tr><td>3</td><td>42</td><td>850,668</td><td><a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/cert_n3_m42.json" aria-label="Coordinates for grid 3">JSON <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></td></tr><tr><td>4</td><td>44</td><td>1,086,008</td><td><a href="https://github.com/demonstrandum-research/artifacts/blob/94db9ed50d48a57aae5ccb72e6a95a2b8f8f39d3/problems/p1-records/no-5-on-a-sphere-grid/mining/construct-search/cert_n4_m44.json" aria-label="Coordinates for grid 4">JSON <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></td></tr></tbody></table>
+    <p class="caption">3,473,618 five-point subsets across the five certificates. All determinants are nonzero. The table records our <a href="https://doi.org/10.5281/zenodo.20673865">original release</a>. Later work can improve any of these lower bounds.</p>
     </section>
-
-    <section>
-      <h2>Prior record</h2>
-      <p>The paper and official repository list lower bounds only through n = 12, including C_6.60(12) &ge; 33 in November 2025. This gives the inherited baseline C(13) &ge; C(12) &ge; 33. To our knowledge, documented searches on 12 June 2026 found no public claim of C(13) &ge; 34.</p>
+    <section id="verification">
+    <h2>What the checker proves</h2>
+    <p>Take five points. Give each a row of the form <i>(x, y, z, x² + y² + z², 1)</i>. The determinant vanishes exactly when the five points satisfy a common sphere or plane equation. One zero would overturn the claim.</p>
+    <p>The browser checks the number of points, grid limits, integer coordinates and distinctness, then calculates every determinant. It subtracts one row from the others and expands the resulting 4 × 4 determinant in pairs of columns. All intermediate integers fit exactly in JavaScript’s number format at these grid sizes.</p>
+    <p>For the original 36 points, all 376,992 tests pass and the smallest absolute determinant is 2. The research release also checked the set with Python cofactor expansion, Bareiss elimination, Rust and a separately written fourth checker. We tested the checkers against seven deliberately altered cases.</p>
     </section>
-
     <section>
       <h2>Artifacts</h2>
       <div class="shelfrow">
@@ -66,9 +103,8 @@
     </section>
 
     <section>
-      <h2>Limitations</h2>
-      <p>This is a lower bound for n = 13 only. C(13) = 36 is not claimed, 36 is not claimed maximal even empirically, and no claim is made for other values of n; the best upper bound remains the trivial 52. The priority statement is limited to the documented public search and does not exclude unposted concurrent work.</p>
-      <p>The result has not been externally refereed. The authors were notified privately. Corrections will be logged, dated, and never silent.</p>
+      <h2>Scope</h2>
+      <p>Each certificate establishes a lower bound. Whether 37 points is optimal on the 13³ grid remains a separate question. The June priority claim rests on the documented public search. The external checks above are independent reproductions of computations. The note has not been externally refereed.</p>
     </section>
   </div>
 </main>
@@ -76,13 +112,103 @@
 <footer>
   <div class="wrap">
     <div class="contact">
-      <span>John Erlbacher</span>
-      <span class="muted">erlbacher.research@gmail.com</span>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID</a>
+      <strong>John Erlbacher · Erlbacher Research</strong>
+      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
+      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
       <a href="https://github.com/demonstrandum-research">GitHub</a>
     </div>
     <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
   </div>
 </footer>
+<script>
+(()=>{
+const sets=[[[0,1,12],[0,3,7],[0,9,10],[0,12,0],[1,4,1],[1,6,4],[1,12,11],[2,6,12],[2,8,1],[3,1,10],[3,5,7],[3,7,10],[4,3,5],[4,8,3],[5,0,0],[5,2,2],[5,11,3],[6,0,4],[6,12,8],[7,1,9],[7,10,10],[7,12,12],[8,4,9],[8,9,7],[9,5,2],[9,7,5],[9,11,2],[10,4,11],[10,6,0],[11,0,1],[11,6,8],[11,8,11],[12,0,12],[12,3,2],[12,9,5],[12,11,0]],[[0,1,1],[0,3,9],[0,5,0],[0,11,12],[1,0,13],[1,2,12],[1,3,0],[1,12,4],[2,2,3],[2,4,3],[2,5,7],[2,9,0],[3,1,11],[4,2,7],[4,10,12],[5,10,7],[5,13,3],[6,0,10],[6,9,9],[7,4,4],[7,13,3],[8,0,10],[8,3,6],[9,3,1],[9,11,6],[10,12,2],[11,4,13],[11,8,6],[11,9,10],[11,11,10],[12,1,9],[12,10,13],[12,11,1],[12,13,0],[13,2,1],[13,8,13],[13,10,4],[13,12,12]],[[0,0,4],[0,1,11],[0,6,0],[1,3,9],[1,12,13],[2,5,14],[2,7,8],[3,8,1],[3,12,2],[3,13,10],[3,14,14],[4,1,9],[4,2,3],[4,14,13],[5,1,12],[5,9,13],[5,10,10],[5,14,0],[6,5,8],[6,11,6],[8,3,8],[8,9,6],[9,0,14],[9,4,4],[9,5,1],[9,13,2],[10,0,1],[10,12,11],[10,13,5],[11,0,0],[11,1,4],[11,2,12],[11,6,13],[12,7,6],[12,9,0],[13,2,1],[13,11,5],[14,8,14],[14,13,3],[14,14,10]],[[0,0,2],[0,6,12],[0,12,2],[1,0,6],[1,1,15],[1,3,2],[1,6,1],[2,3,12],[2,10,7],[2,11,15],[3,1,15],[3,13,5],[4,1,13],[4,8,5],[4,15,11],[5,7,8],[5,8,1],[5,15,14],[6,7,3],[7,4,1],[7,14,3],[8,1,12],[8,11,14],[9,8,12],[10,0,1],[10,7,14],[10,8,7],[11,0,4],[11,7,10],[11,14,2],[12,2,10],[12,14,0],[13,4,0],[13,5,8],[13,12,3],[14,9,14],[14,12,13],[14,14,0],[14,15,9],[15,3,13],[15,9,3],[15,15,13]],[[0,2,8],[0,3,1],[0,14,11],[0,15,2],[1,0,1],[1,9,16],[1,16,11],[2,0,12],[2,3,16],[2,10,8],[2,13,3],[3,7,16],[3,13,12],[4,7,13],[5,2,7],[5,6,2],[5,10,4],[6,7,14],[6,12,1],[7,0,0],[7,1,13],[7,11,15],[9,5,1],[9,15,3],[9,16,16],[10,4,15],[10,9,2],[11,6,12],[11,10,14],[11,14,9],[12,9,3],[13,3,4],[13,9,0],[14,3,13],[14,6,8],[14,13,0],[14,16,4],[15,0,5],[15,7,0],[15,16,15],[16,1,14],[16,2,5],[16,13,15],[16,14,8]],[[6,6,6],[8,9,7],[3,8,5],[4,3,7],[9,4,5],[11,12,4],[0,11,8],[1,0,4],[12,1,8],[7,12,3],[0,7,9],[5,0,3],[12,5,9],[7,8,2],[4,7,10],[5,4,2],[8,5,10],[10,8,10],[4,10,2],[2,4,10],[8,2,2],[12,12,1],[0,12,11],[0,0,1],[12,0,11],[11,9,11],[3,11,1],[1,3,11],[9,1,1],[10,11,0],[1,10,12],[2,1,0],[11,2,12],[11,7,0],[5,11,12],[1,5,0],[7,1,12]]];
+const $=s=>document.querySelector('.cube '+s), plot=$('.plot'), menu=$('select');
+let az=.36,tilt=.42,selected=0,drag=null;
+const grid=()=>13+selected%5, count=m=>m*(m-1)*(m-2)*(m-3)*(m-4)/120;
+const fmt=v=>v.toLocaleString('en-US');
+function draw(){
+ const n=grid(), max=n-1, points=sets[selected];
+ const project=xyz=>{
+   const [x,y,z]=xyz.map(c=>(c/max-.5)*180);
+   const d=x*Math.sin(az)+y*Math.cos(az);
+   return [240+x*Math.cos(az)-y*Math.sin(az),168-d*Math.sin(tilt)-z*Math.cos(tilt),z*Math.sin(tilt)-d*Math.cos(tilt)];
+ };
+ const xy=p=>project(p).slice(0,2).map(x=>x.toFixed(1)).join(',');
+ const line=(p,q)=>'M'+xy(p)+'L'+xy(q);
+ let net='',frame='',pairs='';
+ for(let k=0;k<3;k++){
+  const pt=(i,j,t)=>k===0?[t,i,j]:k===1?[j,t,i]:[i,j,t];
+  for(const u of [0,max])for(const v of [0,max])frame+=line(pt(u,v,0),pt(u,v,max));
+  const back=project(pt(0,0,0))[2]<project(pt(0,0,max))[2]?0:max;
+  for(let i=1;i<max;i++)net+=line(pt(i,0,back),pt(i,max,back))+line(pt(0,i,back),pt(max,i,back));
+ }
+ if(selected!==5)for(const p of points){
+  const q=p.map(x=>max-x);
+  if(p.join()<q.join() && points.some(v=>v.join()===q.join()))pairs+=line(p,q);
+ }
+ const layer=(path,color,width,opacity)=>'<path fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'" d="'+path+'"/>';
+ const dots=points.map(p=>[...project(p),p]).sort((p,q)=>p[2]-q[2]).map(([x,y,d,p])=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+(6.2+d/51)+'" fill="url(#amber)" data-coord="'+p.join(', ')+'"><title>('+p.join(', ')+')</title></circle>').join('');
+ $('#space').innerHTML=layer(net,'#88b4bf',.7,.3)+layer(frame,'#b5d7db',1.15,.86)+layer(pairs,'#ffc893',.85,.48)+dots;
+}
+function rotate(h,v=0){az+=h;tilt=Math.max(-1.35,Math.min(1.35,tilt+v));draw()}
+$('.spin button').onclick=()=>rotate(-.28);
+$('.spin button:last-of-type').onclick=()=>rotate(.28);
+plot.onkeydown=e=>{
+ const delta={ArrowLeft:[-.2],ArrowRight:[.2],ArrowUp:[0,.14],ArrowDown:[0,-.14]}[e.key];
+ if(delta){e.preventDefault();rotate(...delta)}
+};
+plot.onpointerdown=e=>{drag=[e.clientX,e.clientY];plot.setPointerCapture(e.pointerId)};
+plot.onpointermove=e=>{
+ if(!drag){$('#coords').textContent=e.target.dataset.coord?'('+e.target.dataset.coord+')':caption();return}
+ rotate((e.clientX-drag[0])*.011,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY];
+};
+plot.onlostpointercapture=()=>drag=null;
+plot.onpointerleave=()=>$('#coords').textContent=caption();
+function caption(){return selected===5?'9 orbits + center':sets[selected].length/2+' antipodal pairs'}
+function load(){
+ const m=sets[selected].length;
+ $('#gridName').textContent=m+' points · '+grid()+'³ grid';
+ $('#coords').textContent=caption();
+ $('.check').textContent='Verify '+fmt(count(m))+' subsets';
+ $('output').textContent='';
+ plot.setAttribute('aria-label',m+' points in a cubic grid of side '+grid()+'. '+caption()+'. Use arrow keys to rotate.');
+ draw();
+}
+if(menu){menu.hidden=false;menu.onchange=()=>{selected=Number(menu.value);load()};menu.value='0'}
+$('.actions').hidden=false;
+load();
+// Subtract the first lifted row, then expand the 4x4 determinant in 2x2 minors.
+// Every intermediate is bounded by 24 * 16^3 * 768, well below 2^53.
+function verify(P,n){
+ const m=P.length;
+ if(m!==(selected===5?37:36+2*selected)||new Set(P.map(p=>p.join())).size!==m||
+ P.some(p=>p.length!==3||p.some(x=>!Number.isInteger(x)||x<0||x>=n)))return 'Invalid coordinates';
+ const lift=P.map(([x,y,z])=>[x,y,z,x*x+y*y+z*z]);
+ let checked=0,min=Infinity,zeros=0;
+ for(let a=0;a<m-4;a++){
+  const R=lift.map(p=>p.map((x,k)=>x-lift[a][k]));
+  for(let b=a+1;b<m-3;b++)for(let c=b+1;c<m-2;c++){
+   const [x,y,z,w]=R[b],[u,v,r,s]=R[c];
+   const A=x*v-y*u,B=x*r-z*u,C=x*s-w*u,D=y*r-z*v,E=y*s-w*v,F=z*s-w*r;
+   for(let d=c+1;d<m-1;d++){
+    const [i,j,k,l]=R[d];
+    for(let e=d+1;e<m;e++){
+     const [p,q,t,h]=R[e];
+     const det=A*(k*h-l*t)-B*(j*h-l*q)+C*(j*t-k*q)+D*(i*h-l*p)-E*(i*t-k*p)+F*(i*q-j*p);
+     if(det===0)zeros++;
+     min=Math.min(min,Math.abs(det));checked++;
+    }
+   }
+  }
+ }
+ if(zeros||checked!==count(m))return 'Failed · '+zeros+' zero determinants';
+ return 'Passed · '+fmt(checked)+' checked · 0 violations · min |det| = '+min;
+}
+$('.check').onclick=()=>{$('output').textContent=verify(sets[selected],grid())};
+
+})();
+</script>
 </body>
 </html>
