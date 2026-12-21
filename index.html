@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demonstrandum · John Erlbacher | Erlbacher Research</title>
-<meta name="description" content="AI-assisted mathematics at Erlbacher Research. Explore John Erlbacher’s work in number theory, graph theory and combinatorics, with Lean proofs, certificates and verification code.">
+<meta name="description" content="Explore John Erlbacher’s record construction for AlphaEvolve Problem 60, the sharp four-integer result on Erdős 866 with Wouter van Doorn, and Lean proofs and interactive certificates.">
 <link rel="canonical" href="https://demonstrandum-research.org/">
 <meta property="og:title" content="Demonstrandum · Erlbacher Research">
 <meta property="og:description" content="Mathematical discovery with AI, with public proofs and reproducible computations. Directed by John Erlbacher.">
@@ -15,7 +15,7 @@
 {
   "@context":"https://schema.org",
   "@graph":[
-    {"@type":"Organization","@id":"https://demonstrandum-research.org/#firm","name":"Erlbacher Research","founder":{"@id":"https://orcid.org/0009-0003-6851-4139"}},
+    {"@type":"Organization","@id":"https://demonstrandum-research.org/#firm","name":"Erlbacher Research","url":"https://demonstrandum-research.org/","email":"john@demonstrandum-research.org","sameAs":["https://github.com/demonstrandum-research"],"founder":{"@id":"https://orcid.org/0009-0003-6851-4139"}},
     {"@type":"Person","@id":"https://orcid.org/0009-0003-6851-4139","name":"John Erlbacher","jobTitle":"Founder and Research Director","worksFor":{"@id":"https://demonstrandum-research.org/#firm"},"url":"https://demonstrandum-research.org/about/"},
     {"@type":"WebSite","name":"Demonstrandum","url":"https://demonstrandum-research.org/","publisher":{"@id":"https://demonstrandum-research.org/#firm"}},
     {"@type":"ScholarlyArticle","headline":"The cardinality of a set containing the pairwise sums of four positive integers","author":[{"@type":"Person","name":"Wouter van Doorn"},{"@id":"https://orcid.org/0009-0003-6851-4139"}],"datePublished":"2026-09-30","creativeWorkStatus":"Preprint","url":"https://arxiv.org/abs/2609.39314","identifier":"arXiv:2609.39314"}
@@ -119,6 +119,65 @@ summary{cursor:pointer;color:var(--red);font-weight:550}
 details p{margin-top:8px}
 a svg[width="12"]{margin-left:5px;vertical-align:0}
 @media(max-width:360px){.links{gap:10px;font-size:.81rem}.links .primary{padding-inline:9px}}
+
+.cube{margin:0;position:relative;background:#102c34;color:#eff7f5;padding:19px 21px 16px;border-radius:5px;overflow:hidden;font:14px/1.45 var(--sans);background-image:radial-gradient(ellipse at 50% 42%,#1b404b 0%,#102c34 75%)}
+.cube .plot{width:100%;display:block;max-height:408px;margin:0 auto;touch-action:pan-y;cursor:grab;user-select:none}
+.cube .plot:active{cursor:grabbing}
+.cube .plot circle{stroke:#14313a;stroke-width:1.1}
+.cube .plot circle:hover{stroke:white;stroke-width:2}
+.cube .rim,.cube .actions{display:flex;justify-content:space-between;align-items:center;gap:9px;flex-wrap:wrap}
+.cube .rim{font:12px/1.4 var(--mono);letter-spacing:.06em;color:#d6e4e4;text-transform:uppercase}
+.cube .rim span:first-child{color:#ffbb89}
+.cube .actions{border-top:1px solid #486269;padding:14px 0 0}
+.cube .spin{display:flex;align-items:center;gap:7px}
+.cube .spin span{font-size:12px;color:#c1d7d9;margin-left:3px}
+.cube button,.cube select{font:500 13px/1.4 var(--sans);color:white;background:#1a3c45;border:1px solid #729397;border-radius:3px;cursor:pointer;padding:8px 10px}
+.cube select{max-width:100%;width:100%;margin-bottom:14px;font-size:15px}
+.cube .spin button{font-size:20px;line-height:1;width:36px;height:36px;padding:0;border-radius:50%}
+.cube button:hover{background:#2f525c}
+.cube .check{background:#ffc092;color:#142f36;border:0;padding:10px 14px;font-weight:650}
+.cube .check:hover{background:#ffddbd}
+.cube output{display:block;font:13px/1.5 var(--mono);color:#b8efce}
+.cube output:not(:empty){padding-top:12px}
+.cube [hidden]{display:none!important}
+@media(max-width:510px){.cube{padding:14px}.cube .rim{font-size:10px}.cube .spin span{display:none}.cube .check{font-size:12px;padding:10px}.cube .plot{min-height:225px}}
+
+.hero{gap:4.5%;grid-template-columns:1fr 1fr}
+.lead{padding:45px 0 50px}
+.lead h1{font-size:clamp(2.6rem,4.8vw,4.27rem);letter-spacing:-.058em;line-height:1.03;margin:22px 0}
+.summary{font-size:clamp(1.17rem,1.6vw,1.4rem);line-height:1.42}
+.explain,.dispatch p,.follow p,.case p,.papers p{font-size:.96rem;line-height:1.65;color:var(--soft);margin:15px 0 0}
+.explain{max-width:55ch}
+.dispatch{display:grid;grid-template-columns:repeat(3,1fr);border-block:1px solid var(--ink);padding:32px 0}
+.dispatch a{padding:0 8%;border-left:1px solid var(--line);display:flex;flex-direction:column}
+.dispatch a:first-child{padding-left:0;border:0}
+.dispatch a:last-child{padding-right:0}
+.dispatch a:hover{text-decoration:none}
+.dispatch h2,.follow h3{font-size:clamp(1.48rem,2vw,1.82rem);letter-spacing:-.03em;margin-top:10px}
+.dispatch p{font-size:.92rem;margin:10px 0 18px}
+.dispatch span{font-size:.87rem;font-weight:600;color:var(--red);margin-top:auto}
+.dispatch a:hover span{text-decoration:underline;text-underline-offset:4px}
+#feature{margin:12px 0;font-size:clamp(2.25rem,3.95vw,3.45rem);line-height:1.04}
+#feature em{color:var(--red)}
+#erdos{padding-bottom:35px}
+.follow{display:grid;grid-template-columns:1fr 4fr;gap:2%;border-top:1px solid var(--line);padding:25px 0 50px}
+.follow .kicker{padding-top:7px}.follow h3,.case p:first-child{margin:0}
+.follow p{margin-top:8px}
+.case,.papers{display:grid;grid-template-columns:2fr 3fr;gap:7%;padding:44px 0;border-top:1px solid var(--ink)}
+.case h2,.papers h2{margin-top:12px}
+.case{border-bottom:1px solid var(--ink)}
+.index{padding-block:48px}
+.bibliography a{display:flex;justify-content:space-between;gap:22px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.93rem}
+.bibliography a:first-child{padding-top:0}
+.bibliography small{font:12px/1.65 var(--mono);color:var(--red);white-space:nowrap}
+article,section{scroll-margin-top:20px}
+@media(max-width:1020px){.hero{gap:3%}.lead h1{font-size:4.86vw}.dispatch a{padding-inline:6%}.dispatch .kicker{font-size:.68rem}.cube .spin span{display:none}.links{font-size:.84rem}}
+@media(max-width:790px){
+.hero,.dispatch,.case,.papers,.follow{grid-template-columns:1fr;gap:24px}.lead{padding:35px 0}.lead h1{font-size:clamp(2rem,8.95vw,3.6rem);margin:15px 0}
+.dispatch{padding-block:24px;gap:20px}.dispatch a{border:none;padding:0}.dispatch a+a{border-top:1px solid var(--line);padding-top:20px}.dispatch p{margin:7px 0 10px}
+.nav{flex-wrap:wrap;gap:9px 16px;font-size:.82rem}.banner>a{display:none}.banner{font-size:.77rem}.case,.papers{padding:32px 0}.follow{gap:9px;padding-bottom:30px}.summary{font-size:1.19rem}
+}
+@media(max-width:430px){.lead .meta{font-size:.65rem}.nav{gap:9px 14px}.lead .links{gap:13px;font-size:.82rem}.lead .links a.primary{padding:11px}.banner span{line-height:1.65}.nav a:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -130,19 +189,47 @@ a svg[width="12"]{margin-left:5px;vertical-align:0}
         <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
       </svg>Demonstrandum
     </a>
-    <nav class="nav" aria-label="Main">
-      <a href="#research">Research</a><a href="/about/">Methods</a><a href="#john">About</a><a href="https://github.com/demonstrandum-research/artifacts">GitHub<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a>
-    </nav>
+    <nav class="nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a><a href="#john">John Erlbacher</a></nav>
   </div>
-  <div class="banner"><span><b>Erlbacher Research</b> &nbsp; / &nbsp; AI-assisted mathematics</span><span>Directed by <a href="#john">John Erlbacher</a></span></div>
+  <div class="banner"><span><b>Erlbacher Research</b> &nbsp; / &nbsp; Mathematics &amp; engineering</span><a href="https://github.com/demonstrandum-research/artifacts">Public proofs &amp; code <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
 </header>
 <main id="main" class="wrap">
-  <article class="hero" aria-labelledby="feature">
+  <article class="hero lead" aria-labelledby="headline">
     <div>
-      <div class="meta">Number theory · Preprint <time datetime="2026-09-30">30 Sep 2026</time></div>
-      <h1 id="feature">A sharp bound for<br><em>Erdős problem 866</em></h1>
+      <div class="meta">Record construction · AlphaEvolve problem 60</div>
+      <h1 id="headline">36 points.<br><em>No five on a sphere.</em></h1>
+      <p class="summary">In June 2026, John Erlbacher’s AI research program raised the lower bound for a 13³ grid from 33 to 36. No five of our points lie on a common sphere or plane.</p>
+      <p class="explain">Our construction pairs every point with its opposite across the center. In December, <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848" class="inline">aeskod reached 37</a> with a different symmetry. You can check both results here.</p>
+      <div class="links"><a class="primary" href="/p/no-5-on-a-sphere/#explorer">Compare the constructions →</a><a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4">Original result <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+    </div>
+    <figure class="cube" aria-label="Interactive lattice construction">
+ 
+ <div class="rim"><span id="gridName">36 points · 13³ grid</span><span id="coords">18 antipodal pairs</span></div>
+ <svg class="plot" tabindex="0" role="img" aria-label="36 distinct points in a 13 by 13 by 13 lattice" viewBox="0 0 480 336">
+ <defs>
+ <radialGradient id="amber" cx=".34" cy=".24" r=".8"><stop stop-color="#fff6d5"/><stop offset=".45" stop-color="#ffc287"/><stop offset="1" stop-color="#eb8150"/></radialGradient>
+ <pattern id="field" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M7 7h1" stroke="#93b7bc" stroke-opacity=".3" stroke-width="1.2"/></pattern>
+ </defs>
+ <rect width="480" height="336" fill="url(#field)"/>
+ <g id="space"><path stroke="#8aabae" fill="none" d="M187.5,297.5L187.5,133.1M187.5,297.5L124.1,228.8M187.5,297.5L355.9,271.6M187.5,133.1L187.5,297.5M187.5,133.1L124.1,64.4M187.5,133.1L355.9,107.2M124.1,228.8L187.5,297.5M124.1,228.8L124.1,64.4M124.1,228.8L292.5,202.9M124.1,64.4L187.5,133.1M124.1,64.4L124.1,228.8M124.1,64.4L292.5,38.5M355.9,271.6L187.5,297.5M355.9,271.6L355.9,107.2M355.9,271.6L292.5,202.9M355.9,107.2L187.5,133.1M355.9,107.2L355.9,271.6M355.9,107.2L292.5,38.5M292.5,202.9L124.1,228.8M292.5,202.9L355.9,271.6M292.5,202.9L292.5,38.5M292.5,38.5L124.1,64.4M292.5,38.5L355.9,107.2M292.5,38.5L292.5,202.9"/><circle r="5" cx="182.2" cy="127.4" fill="#ffba82"/><circle r="5" cx="171.6" cy="184.4" fill="#ffba82"/><circle r="5" cx="139.9" cy="109.0" fill="#ffba82"/><circle r="5" cx="124.1" cy="228.8" fill="#ffba82"/><circle r="5" cx="180.4" cy="258.7" fill="#ffba82"/><circle r="5" cx="169.8" cy="206.2" fill="#ffba82"/><circle r="5" cx="138.1" cy="75.9" fill="#ffba82"/><circle r="5" cx="183.8" cy="94.4" fill="#ffba82"/><circle r="5" cx="173.3" cy="233.7" fill="#ffba82"/><circle r="5" cx="224.3" cy="148.3" fill="#ffba82"/><circle r="5" cx="203.2" cy="166.5" fill="#ffba82"/><circle r="5" cx="192.6" cy="114.0" fill="#ffba82"/><circle r="5" cx="227.8" cy="203.2" fill="#ffba82"/><circle r="5" cx="201.4" cy="201.9" fill="#ffba82"/><circle r="5" cx="257.7" cy="286.7" fill="#ffba82"/><circle r="5" cx="247.1" cy="247.8" fill="#ffba82"/><circle r="5" cx="199.5" cy="182.6" fill="#ffba82"/><circle r="5" cx="271.7" cy="229.7" fill="#ffba82"/><circle r="5" cx="208.3" cy="106.3" fill="#ffba82"/><circle r="5" cx="280.5" cy="153.4" fill="#ffba82"/><circle r="5" cx="232.9" cy="88.2" fill="#ffba82"/><circle r="5" cx="222.3" cy="49.3" fill="#ffba82"/><circle r="5" cx="278.6" cy="134.1" fill="#ffba82"/><circle r="5" cx="252.2" cy="132.8" fill="#ffba82"/><circle r="5" cx="287.4" cy="222.0" fill="#ffba82"/><circle r="5" cx="276.8" cy="169.5" fill="#ffba82"/><circle r="5" cx="255.7" cy="187.7" fill="#ffba82"/><circle r="5" cx="306.7" cy="102.3" fill="#ffba82"/><circle r="5" cx="296.2" cy="241.6" fill="#ffba82"/><circle r="5" cx="341.9" cy="260.1" fill="#ffba82"/><circle r="5" cx="310.2" cy="129.8" fill="#ffba82"/><circle r="5" cx="299.6" cy="77.3" fill="#ffba82"/><circle r="5" cx="355.9" cy="107.2" fill="#ffba82"/><circle r="5" cx="340.1" cy="227.0" fill="#ffba82"/><circle r="5" cx="308.4" cy="151.6" fill="#ffba82"/><circle r="5" cx="297.8" cy="208.6" fill="#ffba82"/></g></svg>
+ <div class="actions" hidden>
+ <div class="spin"><button aria-label="Rotate left">↶</button><button aria-label="Rotate right">↷</button><span>Drag to rotate</span></div>
+ <button class="check">Verify 376,992 subsets</button>
+ </div>
+ <output aria-live="polite"></output>
+ </figure>
+  </article>
+  <section class="dispatch" aria-label="Research highlights">
+    <a href="/p/no-5-on-a-sphere/#grids"><div class="kicker">Independent verification</div><h2>Five grids, 36 to 44 points</h2><p>An independent audit confirmed our four larger constructions. On the 16³ grid, our earlier 42 points beat the other project’s 41.</p><span>See the comparison →</span></a>
+    <a href="#erdos"><div class="kicker">Number theory</div><h2>From 3,166 to 4</h2><p>Wouter van Doorn and John Erlbacher found the optimal constant for the four-integer case of Erdős problem 866.</p><span>Explore the theorem ↓</span></a>
+    <a href="/p/wave-1/"><div class="kicker">First study</div><h2>11 conjectures refuted</h2><p>Our first study produced counterexamples to eleven conjectures as stated, a proof in Lean and a new lower bound.</p><span>Inspect the evidence →</span></a>
+  </section>
+  <article id="erdos" class="hero" aria-labelledby="feature">
+    <div>
+      <div class="meta">Erdős 866 · Preprint <time datetime="2026-09-30">30 Sep 2026</time></div>
+      <h2 id="feature">The sharp constant is <em>four.</em></h2>
       <p class="by">Wouter van Doorn &amp; <a href="#john">John Erlbacher</a></p>
-      <p class="summary">How large must a set be to contain all six pairwise sums of four distinct positive integers? For every <span class="nowrap"><i>n</i> ≥ 6</span>, any <span class="nowrap"><i>n</i> + 4</span> numbers chosen from {1, …, 2<i>n</i>} suffice. The bound is best possible.</p>
+      <p class="summary">For the four-positive-integer case of Erdős problem 866, an earlier argument by van Doorn gave a constant of 3,166. We proved that 4 is enough and 3 can fail.</p><p class="explain">For every <span class="nowrap"><i>n</i> ≥ 6</span>, any <span class="nowrap"><i>n</i> + 4</span> numbers chosen from {1, …, 2<i>n</i>} contain all six pairwise sums of some four distinct positive integers.</p>
       <div class="links"><a class="primary" href="https://arxiv.org/abs/2609.39314v1">Read preprint<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://arxiv.org/pdf/2609.39314">PDF<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://github.com/Woett/Lean-files/blob/main/ErdosProblem866h4.lean">Lean 4 proof<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
       <p class="paper-name"><cite>The cardinality of a set containing the pairwise sums of four positive integers</cite> · arXiv:2609.39314</p>
       <details><summary>How AI contributed to the proof</summary><p>Claude and Harmonic’s Aristotle developed and formalized the argument. Van Doorn and Erlbacher studied the formal proof and wrote the paper. <a class="inline" href="https://arxiv.org/html/2609.39314v1#S2">Read the authors’ account</a>.</p></details>
@@ -172,14 +259,20 @@ a svg[width="12"]{margin-left:5px;vertical-align:0}
       <span class="sr" id="announce" aria-live="polite"></span>
     </figure>
   </article>
-  <section class="band" aria-labelledby="study">
-    <div><div class="kicker">Feasibility study</div><h2 id="study">13 checked results</h2></div>
-    <p>Demonstrandum’s first study produced counterexamples to 11 conjectures as stated, a Lean proof and a new lower bound. Each entry gives the exact claim, its supporting evidence and its limits.</p>
-    <a class="inline" href="/p/wave-1/">Explore the study →</a>
+  <aside class="follow">
+    <div class="kicker">Subsequent work</div>
+    <div><h3>What changes with five integers?</h3><p>In his <a class="inline" href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p4-erdos866/paper/draft-866.pdf">earlier paper</a>, Erlbacher used the Fibonacci numbers to build a lower bound and conjectured that it was sharp. Cinna Davis has since <a class="inline" href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/">reported a proof of Erlbacher’s conjecture</a> for <i>n</i> ≥ 13. The proof awaits independent review.</p></div>
+  </aside>
+  <section class="case" id="practice">
+    <div><div class="kicker">Inside Demonstrandum · Graph theory</div><h2>How three AI systems built a proof together</h2>
+    <div class="links"><a href="/p/strong-majority/two-routes/">Read the research log →</a></div></div>
+    <div><p>Eleven days after Antoniuk, Prorok and Salia posted their five-color theorem for strong majority edge-coloring, we had a different proof checked in Lean.</p>
+    <p>An OpenAI model built the core construction. Harmonic’s Aristotle supplied complementary lemmas. OpenAI and Anthropic models then independently verified the remaining steps over the shared construction. Both versions passed the Lean kernel.</p>
+    <p>In the <a class="inline" href="/p/strong-majority/four-colors/">four-color investigation</a>, a proposed lemma survived 317 random graphs. A carefully built ten-vertex graph broke it.</p></div>
   </section>
-  <section id="research" class="index" aria-labelledby="catalog">
+  <section id="research"  <section id="research" class="index" aria-labelledby="catalog">
     <div class="row-head">
-      <h2 id="catalog">Research archive</h2>
+      <h2 id="catalog">Selected research</h2>
       <div class="filters" role="group" aria-label="Filter by evidence" hidden>
         <button data-filter="all" aria-pressed="true">All</button>
         <button data-filter="lean" aria-pressed="false">Lean proofs</button>
@@ -188,6 +281,12 @@ a svg[width="12"]{margin-left:5px;vertical-align:0}
     </div>
     <span class="sr" id="count" aria-live="polite"></span>
     <div id="entries">
+      <a class="entry" data-kind="lean" href="#erdos">
+        <div class="tag">Number theory<time datetime="2026-09-30">30 Sep 2026</time></div>
+        <div><h3>Pairwise sums of four positive integers</h3>
+        <p>With Wouter van Doorn. The sharp threshold is <i>n</i> + 4 for every <i>n</i> ≥ 6. Explore all 66 sets in the smallest case.</p></div>
+        <span class="arrow" aria-hidden="true">↑</span>
+      </a>
       <a class="entry" data-kind="lean" href="/p/strong-majority/four-colors/">
         <div class="tag">Graph theory<time datetime="2026-07-13">13 Jul 2026</time></div>
         <div><h3>Four colors in the mixed degree-{3, 4} case</h3>
@@ -208,8 +307,8 @@ a svg[width="12"]{margin-left:5px;vertical-align:0}
       </a>
       <a class="entry" data-kind="exact" href="/p/no-5-on-a-sphere/">
         <div class="tag">Discrete geometry<time datetime="2026-06-12">12 Jun 2026</time></div>
-        <div><h3>36 grid points with no five on a sphere</h3>
-        <p>An explicit configuration establishes C(13) ≥ 36. Download the coordinates and the checker to verify the lower bound.</p></div>
+        <div><h3>No five on a sphere · Five grid constructions</h3>
+        <p>Verify our 36-, 38-, 40-, 42- and 44-point sets, then compare the 37-point follow-up on the smallest grid.</p></div>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
       <a class="entry" data-kind="exact" href="/p/sun-46/">
@@ -232,17 +331,34 @@ a svg[width="12"]{margin-left:5px;vertical-align:0}
       </a>
     </div>
   </section>
+  <section id="papers" class="papers">
+    <div><div class="kicker">Reading room · 2026</div><h2>Papers &amp; notes</h2>
+    <p>Selected preprints, technical notes and earlier manuscripts. The repository includes source files and instructions for checking results.</p>
+    <div class="links"><a href="https://github.com/demonstrandum-research/artifacts">Research repository <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/checker.py">Kurkov checker <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div></div>
+    <div class="bibliography"><a href="https://arxiv.org/pdf/2609.39314"><span>Pairwise sums of four positive integers · with Wouter van Doorn</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/four-colors/main.pdf"><span>Strong majority edge-coloring with four colors</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/five-colors/main.pdf"><span>A new proof of the five-color theorem</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p4-erdos866/paper/draft-866.pdf"><span>Erdős 866 · Earlier results and conjectures</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/elizalde-luo/note.pdf"><span>The Elizalde–Luo pattern-avoidance conjecture</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/no5sphere-record/note.pdf"><span>No five on a sphere · C(13) ≥ 36</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/borsuk/note.pdf"><span>A counterexample to discrete Borsuk Conjecture 3</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/graffiti-143-154/note.pdf"><span>Counterexamples to Graffiti 143 and 154</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/sun-46/note.pdf"><span>Sun’s Conjecture 4.6(ii)</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+<a href="https://github.com/demonstrandum-research/artifacts/blob/main/papers/kurkov-a000670/note.pdf"><span>Kurkov’s conjecture on the Fubini numbers</span><small>PDF <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></small></a>
+</div>
+  </section>
   <section class="profile" id="john" aria-label="Research program">
     <div class="bio">
       <div class="kicker">Founder &amp; Research Director</div>
       <h2>John Erlbacher</h2>
-      <p>John founded Erlbacher Research and directs Demonstrandum, its program in AI-assisted mathematics. He selects problems, coordinates AI agents and reviews each result before release. The public record includes Lean proofs, exact certificates and independently written checkers.</p>
-      <div class="links"><a href="/about/#methods">Methods &amp; standards</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+      <p>I founded Erlbacher Research to pursue difficult problems where a decisive answer would matter. I direct Demonstrandum, our AI-assisted mathematics program. I select problems, coordinate competing approaches and take responsibility for the claims we publish.</p>
+      <div class="links"><a href="/about/">About John &amp; the program →</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
     </div>
     <div class="direction">
-      <div class="kicker">Research direction · Engineering</div>
+      <div class="kicker">Engineering · Research proposal</div>
       <h2>What can a sensor miss?</h2>
-      <p>Two different mixtures can produce readings that look identical within a sensor’s margin of error. Can we find such a pair, then identify the least expensive measurement that tells them apart? This proposed work applies the search for counterexamples to the design of scientific instruments.</p>
+      <p>We want to make quantitative analysis of complex liquids inexpensive enough for everyday use. The first design question is mathematical. Can two radically different mixtures produce identical readings, and what is the cheapest measurement that separates them?</p>
+      <div class="links"><a href="/about/#engineering">Try the measurement experiment →</a></div>
     </div>
   </section>
 </main>
@@ -296,6 +412,96 @@ document.querySelectorAll('.filters button').forEach(button => {
     el('#count').textContent=document.querySelectorAll('.entry:not([hidden])').length+' projects shown';
   };
 });
+</script>
+<script>
+(()=>{
+const sets=[[[0,1,12],[0,3,7],[0,9,10],[0,12,0],[1,4,1],[1,6,4],[1,12,11],[2,6,12],[2,8,1],[3,1,10],[3,5,7],[3,7,10],[4,3,5],[4,8,3],[5,0,0],[5,2,2],[5,11,3],[6,0,4],[6,12,8],[7,1,9],[7,10,10],[7,12,12],[8,4,9],[8,9,7],[9,5,2],[9,7,5],[9,11,2],[10,4,11],[10,6,0],[11,0,1],[11,6,8],[11,8,11],[12,0,12],[12,3,2],[12,9,5],[12,11,0]]];
+const $=s=>document.querySelector('.cube '+s), plot=$('.plot'), menu=$('select');
+let az=.36,tilt=.42,selected=0,drag=null;
+const grid=()=>13+selected%5, count=m=>m*(m-1)*(m-2)*(m-3)*(m-4)/120;
+const fmt=v=>v.toLocaleString('en-US');
+function draw(){
+ const n=grid(), max=n-1, points=sets[selected];
+ const project=xyz=>{
+   const [x,y,z]=xyz.map(c=>(c/max-.5)*180);
+   const d=x*Math.sin(az)+y*Math.cos(az);
+   return [240+x*Math.cos(az)-y*Math.sin(az),168-d*Math.sin(tilt)-z*Math.cos(tilt),z*Math.sin(tilt)-d*Math.cos(tilt)];
+ };
+ const xy=p=>project(p).slice(0,2).map(x=>x.toFixed(1)).join(',');
+ const line=(p,q)=>'M'+xy(p)+'L'+xy(q);
+ let net='',frame='',pairs='';
+ for(let k=0;k<3;k++){
+  const pt=(i,j,t)=>k===0?[t,i,j]:k===1?[j,t,i]:[i,j,t];
+  for(const u of [0,max])for(const v of [0,max])frame+=line(pt(u,v,0),pt(u,v,max));
+  const back=project(pt(0,0,0))[2]<project(pt(0,0,max))[2]?0:max;
+  for(let i=1;i<max;i++)net+=line(pt(i,0,back),pt(i,max,back))+line(pt(0,i,back),pt(max,i,back));
+ }
+ if(selected!==5)for(const p of points){
+  const q=p.map(x=>max-x);
+  if(p.join()<q.join() && points.some(v=>v.join()===q.join()))pairs+=line(p,q);
+ }
+ const layer=(path,color,width,opacity)=>'<path fill="none" stroke="'+color+'" stroke-width="'+width+'" opacity="'+opacity+'" d="'+path+'"/>';
+ const dots=points.map(p=>[...project(p),p]).sort((p,q)=>p[2]-q[2]).map(([x,y,d,p])=>
+  '<circle cx="'+x+'" cy="'+y+'" r="'+(6.2+d/51)+'" fill="url(#amber)" data-coord="'+p.join(', ')+'"><title>('+p.join(', ')+')</title></circle>').join('');
+ $('#space').innerHTML=layer(net,'#88b4bf',.7,.3)+layer(frame,'#b5d7db',1.15,.86)+layer(pairs,'#ffc893',.85,.48)+dots;
+}
+function rotate(h,v=0){az+=h;tilt=Math.max(-1.35,Math.min(1.35,tilt+v));draw()}
+$('.spin button').onclick=()=>rotate(-.28);
+$('.spin button:last-of-type').onclick=()=>rotate(.28);
+plot.onkeydown=e=>{
+ const delta={ArrowLeft:[-.2],ArrowRight:[.2],ArrowUp:[0,.14],ArrowDown:[0,-.14]}[e.key];
+ if(delta){e.preventDefault();rotate(...delta)}
+};
+plot.onpointerdown=e=>{drag=[e.clientX,e.clientY];plot.setPointerCapture(e.pointerId)};
+plot.onpointermove=e=>{
+ if(!drag){$('#coords').textContent=e.target.dataset.coord?'('+e.target.dataset.coord+')':caption();return}
+ rotate((e.clientX-drag[0])*.011,(e.clientY-drag[1])*.009);drag=[e.clientX,e.clientY];
+};
+plot.onlostpointercapture=()=>drag=null;
+plot.onpointerleave=()=>$('#coords').textContent=caption();
+function caption(){return selected===5?'9 orbits + center':sets[selected].length/2+' antipodal pairs'}
+function load(){
+ const m=sets[selected].length;
+ $('#gridName').textContent=m+' points · '+grid()+'³ grid';
+ $('#coords').textContent=caption();
+ $('.check').textContent='Verify '+fmt(count(m))+' subsets';
+ $('output').textContent='';
+ plot.setAttribute('aria-label',m+' points in a cubic grid of side '+grid()+'. '+caption()+'. Use arrow keys to rotate.');
+ draw();
+}
+if(menu){menu.hidden=false;menu.onchange=()=>{selected=Number(menu.value);load()};menu.value='0'}
+$('.actions').hidden=false;
+load();
+// Subtract the first lifted row, then expand the 4x4 determinant in 2x2 minors.
+// Every intermediate is bounded by 24 * 16^3 * 768, well below 2^53.
+function verify(P,n){
+ const m=P.length;
+ if(m!==(selected===5?37:36+2*selected)||new Set(P.map(p=>p.join())).size!==m||
+ P.some(p=>p.length!==3||p.some(x=>!Number.isInteger(x)||x<0||x>=n)))return 'Invalid coordinates';
+ const lift=P.map(([x,y,z])=>[x,y,z,x*x+y*y+z*z]);
+ let checked=0,min=Infinity,zeros=0;
+ for(let a=0;a<m-4;a++){
+  const R=lift.map(p=>p.map((x,k)=>x-lift[a][k]));
+  for(let b=a+1;b<m-3;b++)for(let c=b+1;c<m-2;c++){
+   const [x,y,z,w]=R[b],[u,v,r,s]=R[c];
+   const A=x*v-y*u,B=x*r-z*u,C=x*s-w*u,D=y*r-z*v,E=y*s-w*v,F=z*s-w*r;
+   for(let d=c+1;d<m-1;d++){
+    const [i,j,k,l]=R[d];
+    for(let e=d+1;e<m;e++){
+     const [p,q,t,h]=R[e];
+     const det=A*(k*h-l*t)-B*(j*h-l*q)+C*(j*t-k*q)+D*(i*h-l*p)-E*(i*t-k*p)+F*(i*q-j*p);
+     if(det===0)zeros++;
+     min=Math.min(min,Math.abs(det));checked++;
+    }
+   }
+  }
+ }
+ if(zeros||checked!==count(m))return 'Failed · '+zeros+' zero determinants';
+ return 'Passed · '+fmt(checked)+' checked · 0 violations · min |det| = '+min;
+}
+$('.check').onclick=()=>{$('output').textContent=verify(sets[selected],grid())};
+
+})();
 </script>
 </body>
 </html>
