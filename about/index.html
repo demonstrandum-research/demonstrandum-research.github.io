@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Demonstrandum Project &mdash; Demonstrandum Research</title>
-<meta name="description" content="Methods, verification standards, limitations, and corrections policy for Demonstrandum Research.">
+<title>Methods and verification · Demonstrandum</title>
+<meta name="description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
 <link rel="canonical" href="https://demonstrandum-research.org/about/">
-<meta property="og:title" content="The Demonstrandum Project &mdash; Demonstrandum Research">
-<meta property="og:description" content="Methods, verification standards, limitations, and corrections policy for Demonstrandum Research.">
+<meta property="og:title" content="Methods and verification · Demonstrandum">
+<meta property="og:description" content="How John Erlbacher directs AI-assisted research at Demonstrandum, with formal proofs, computational checks, project limitations and public corrections.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demonstrandum-research.org/about/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -17,9 +17,10 @@
 <header class="masthead">
   <div class="wrap">
     <div class="mastrow">
-      <h1 class="brand"><a href="/"><span class="wordmark">Demonstrandum</span><span class="byline">Machine-assisted mathematics &middot; <strong>John Erlbacher</strong></span></a></h1>
+      <h1 class="brand"><a href="/"><span class="wordmark">Demonstrandum</span><span class="byline">Erlbacher Research &middot; <strong>John Erlbacher</strong></span></a></h1>
       <nav class="site-nav">
-        <a href="/about/" aria-current="page">About</a>
+        <a href="/#research">Research</a>
+        <a href="/about/" aria-current="page">Methods</a>
       </nav>
     </div>
   </div>
@@ -27,14 +28,26 @@
 
 <main>
   <div class="wrap">
-    <p class="crumb"><a href="/">Projects</a> &middot; About</p>
-    <h1 class="page">The Demonstrandum Project</h1>
-    <p>The Demonstrandum Project is an autonomous mathematical research system directed by John Erlbacher (Independent Researcher, <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>).</p>
+    <p class="crumb"><a href="/">Demonstrandum</a> &middot; Methods</p>
+    <h1 class="page">How Demonstrandum checks a result</h1>
+    <p>Demonstrandum is the AI-assisted mathematics program at Erlbacher Research. <a href="/#john">John Erlbacher</a>, founder and research director, selects problems, directs the work and reviews each claim before release. His research spans graph theory, enumerative combinatorics and number theory.</p>
 
     <section id="methods">
-      <h2>Methods</h2>
-      <p>Demonstrandum coordinates AI reasoning systems for problem selection, sustained attack, adversarial internal review, and machine verification. Its architecture is proprietary. Erlbacher directs the work, reviews every accepted result, and takes responsibility for the claims.</p>
-      <p>No result is accepted on a model output alone. Each is reduced to an independently checkable artifact: a kernel-checked Lean proof, an exact certificate checked by independent implementations, or independently implemented exact computations. The applicable grade is stated with the result.</p>
+      <h2>From conjecture to evidence</h2>
+      <p>We start with the exact statement in the source paper. What are its assumptions? Would a counterexample to one version also refute another? We record those distinctions before assigning proof searches, counterexample searches and critical review to AI agents.</p>
+      <p>In one <a href="/p/strong-majority/four-colors/">graph-coloring investigation</a>, a proposed lemma survived tests on 317 random graphs. Two copies of a nearly complete five-vertex graph, joined in a particular way, gave a counterexample on just ten vertices. That construction exposed the assumption that needed to change.</p>
+      <p>For an accepted result, the public evidence includes a formal proof, an exact certificate or a reproducible computation. The underlying research system is proprietary. Each project describes the checks a reader can perform independently.</p>
+      <div class="shelfrow">
+        <div class="item"><span class="kind">Proof</span><a href="/p/elizalde-luo/">Pattern avoidance in Lean 4</a><span class="note">Compare the source conjecture with the formal statement and axiom audit.</span></div>
+        <div class="item"><span class="kind">Certificate</span><a href="/p/no-5-on-a-sphere/">36 points on a grid</a><span class="note">Inspect the coordinates and run the exact checker.</span></div>
+        <div class="item"><span class="kind">Workflow</span><a href="/p/strong-majority/two-routes/">Two routes to five colors</a><span class="note">Follow competing proof strategies and compare predictions with outcomes.</span></div>
+        <div class="item"><span class="kind">Code</span><a href="https://github.com/demonstrandum-research/artifacts">Repository and verification instructions</a></div>
+      </div>
+    </section>
+
+    <section id="collaboration">
+      <h2>AI contributions and authorship</h2>
+      <p>For the <a href="https://arxiv.org/abs/2609.39314v1">preprint on the four-integer case of Erdős problem 866</a>, Wouter van Doorn and John Erlbacher describe how Claude and Harmonic’s Aristotle developed and formalized the argument. The authors studied that proof and wrote the paper. See <a href="https://arxiv.org/html/2609.39314v1#S2">their account of the process</a> and the <a href="https://github.com/Woett/Lean-files/blob/main/ErdosProblem866h4.lean">final Lean file</a>.</p>
     </section>
 
     <section id="verification">
@@ -67,8 +80,8 @@
   <div class="wrap">
     <div class="contact">
       <span>John Erlbacher</span>
-      <span class="muted">erlbacher.research@gmail.com</span>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID</a>
+      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
+      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
       <a href="https://github.com/demonstrandum-research">GitHub</a>
     </div>
     <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
