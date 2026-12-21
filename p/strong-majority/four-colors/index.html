@@ -3,33 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Four Colors: a First Theorem in the Mixed Degree-{3,4} Case &mdash; Demonstrandum Research</title>
+<title>Four Colors: a First Theorem in the Mixed Degree-{3,4} Case · Erlbacher Research</title>
 <meta name="description" content="A kernel-checked four-color strong-majority theorem for graphs with degrees in {3,4} and at most two degree-3 vertices, to our knowledge the first bound of four reaching into the mixed class, plus a machine-checked proof of the known 4-regular case; the general mixed case remains one descent lemma from complete.">
 <link rel="canonical" href="https://demonstrandum-research.org/p/strong-majority/four-colors/">
 <meta property="og:title" content="Four Colors: a First Theorem in the Mixed Degree-{3,4} Case">
 <meta property="og:description" content="A kernel-checked four-color theorem for degrees {3,4} with at most two degree-3 vertices, to our knowledge the first bound of four reaching into the mixed class; the general mixed case remains one descent lemma from complete.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://demonstrandum-research.org/p/strong-majority/four-colors/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
 </head>
-<body>
-<header class="masthead">
-  <div class="wrap mastrow">
-    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
-      </svg>Demonstrandum</a>
-    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
-  </div>
-</header>
-<main>
+<body class="article" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main">
   <div class="wrap">
-    <p class="crumb"><a href="/#research">Research</a> &middot; <a href="/p/strong-majority/">Strong Majority Edge-Coloring</a> &middot; Four Colors</p>
-    <h1 class="page">Four Colors: a First Theorem in the Mixed Degree-{3,4} Case</h1>
+    <p class="crumb"><a href="/research/">Research</a> &middot; <a href="/p/strong-majority/">Strong Majority Edge-Coloring</a> &middot; Four Colors</p>
+    <h1 class="page">When four colors are enough</h1>
     <p class="muted small">13 July 2026 (updated; first published 12 July) &middot; 4-regular and two-degree-3-vertex theorems kernel-checked &middot; general mixed case conditional &middot; not externally refereed</p>
 
     <section>
-      <p class="article-lede"><em>A different rung of the same ladder: two four-color theorems are now kernel-checked &mdash; the known 4-regular case, re-proved by a new argument, and a new unconditional theorem for graphs with at most two degree-3 vertices &mdash; to our knowledge the first bound of four to reach into the mixed degree-{3,4} class. The general mixed case, with any number of degree-3 vertices, remains one descent lemma from completion.</em></p>
+      <p class="intro">Suppose each vertex has either three or four neighbors. We proved the four-color bound when at most two vertices have three neighbors, and gave a new proof for the case where every vertex has four. The general mixed case remains open in this work.</p>
     </section>
 
     <section>
@@ -50,7 +43,7 @@
     </section>
 
     <section>
-      <h2>Falsification as method</h2>
+      <h2 id="falsification">Falsification as method</h2><p><a href="/#practice">Explore all 72 splits of the ten-vertex counterexample</a>. The two edges joining its halves must belong to the same half of a split. Every cycle crosses the cut an even number of times. The other half must therefore cover each group of five vertices with a five-cycle.</p>
       <p>The route did not begin with the construction that survived. An automated-prover pilot found the edge potential <code>ePot</code>, a sum of squared local color counts, and returned a ten-declaration sorry-free scaffold around it. The candidate was gated in a fresh pinned build, then killed by the program's own falsification: degrees-{3,4} graphs have global <code>ePot</code> minimizers that violate strong majority.</p>
       <p>The decisive family-F witness has seven vertices and thirteen edges. An independent exhaustive search through all 4<sup>13</sup> colorings found 312 global minimizers, 96 of them not strong-majority. Separate seven-vertex witnesses and an independent recomputation reached the same verdict. Global minimality already makes every recoloring non-improving, so enlarging the local stationarity radius cannot repair the potential.</p>
       <div class="table-scroll">
@@ -83,7 +76,7 @@
     </section>
 
     <section>
-      <h2>Open: the descent core</h2>
+      <h2 id="descent">The remaining descent problem</h2>
       <p>The remaining lemma, <code>strict_descent_of_no_clean_transversal</code>, says the following in plain language. If a split of a connected, class-II, degrees-{3,4} graph admits no clean transversal, then another split exists with strictly smaller total odd-cycle count. A clean transversal chooses one cap-3-clean vertex from each odd cycle in one half without containing an odd cycle of the cross half in full.</p>
       <p>To our knowledge, no known theorem implies either this descent lemma or the clean-transversal lemma. The STRIKE-B search covered Euler partitions; equitable and evenly-equitable edge colorings after de Werra, Hilton, and Erzurumluo&#287;lu&ndash;Rodger; oddness of cubic graphs after Huck&ndash;Kochol and Steffen; even 2-factorizations and even cycle decompositions after Markstr&#246;m; and compatible Euler tours after Kotzig, Fleischner, and Sabidussi.</p>
       <p>The missing statement is best viewed as a parity-controlled compatible-rerouting theorem at the boundary of the cycle-double-cover circle. Closing it would finish <code>R4_three_four</code> in general; the at-most-two-degree-3-vertices case no longer waits on it.</p>
@@ -100,19 +93,11 @@
         <div class="item"><span class="kind">Development record</span><a href="/p/strong-majority/two-routes/">Two Routes to Five Colors</a><span class="note">The earlier companion chronicle of construction, failed routes, and audit checks.</span></div>
       </div>
     </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="contact">
-      <strong>John Erlbacher · Erlbacher Research</strong>
-      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
-      <a href="https://github.com/demonstrandum-research">GitHub</a>
-    </div>
-    <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
-  </div>
-</footer>
-</body>
-</html>
+  <aside class="more"><div>Read next</div><a href="/#practice">Explore the ten-vertex graph</a></aside>
+</div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+</body></html>
