@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Demonstrandum · John Erlbacher | Erlbacher Research</title>
-<meta name="description" content="Explore John Erlbacher’s record construction for AlphaEvolve Problem 60, the sharp four-integer result on Erdős 866 with Wouter van Doorn, and Lean proofs and interactive certificates.">
+<meta name="description" content="John Erlbacher directs Demonstrandum, the AI-assisted mathematics program at Erlbacher Research. Explore three conjectures on Erdős 866, a record grid construction and the work that followed.">
 <link rel="canonical" href="https://demonstrandum-research.org/">
 <meta property="og:title" content="Demonstrandum · Erlbacher Research">
-<meta property="og:description" content="Mathematical discovery with AI, with public proofs and reproducible computations. Directed by John Erlbacher.">
+<meta property="og:description" content="Three conjectures on Erdős problem 866, a record in discrete geometry, and the researchers who took the results further.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://demonstrandum-research.org/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -18,7 +18,8 @@
     {"@type":"Organization","@id":"https://demonstrandum-research.org/#firm","name":"Erlbacher Research","url":"https://demonstrandum-research.org/","email":"john@demonstrandum-research.org","sameAs":["https://github.com/demonstrandum-research"],"founder":{"@id":"https://orcid.org/0009-0003-6851-4139"}},
     {"@type":"Person","@id":"https://orcid.org/0009-0003-6851-4139","name":"John Erlbacher","jobTitle":"Founder and Research Director","worksFor":{"@id":"https://demonstrandum-research.org/#firm"},"url":"https://demonstrandum-research.org/about/"},
     {"@type":"WebSite","name":"Demonstrandum","url":"https://demonstrandum-research.org/","publisher":{"@id":"https://demonstrandum-research.org/#firm"}},
-    {"@type":"ScholarlyArticle","headline":"The cardinality of a set containing the pairwise sums of four positive integers","author":[{"@type":"Person","name":"Wouter van Doorn"},{"@id":"https://orcid.org/0009-0003-6851-4139"}],"datePublished":"2026-09-30","creativeWorkStatus":"Preprint","url":"https://arxiv.org/abs/2609.39314","identifier":"arXiv:2609.39314"}
+    {"@type":"ScholarlyArticle","headline":"The cardinality of a set containing the pairwise sums of four positive integers","author":[{"@type":"Person","name":"Wouter van Doorn"},{"@id":"https://orcid.org/0009-0003-6851-4139"}],"datePublished":"2026-09-30","creativeWorkStatus":"Preprint","url":"https://arxiv.org/abs/2609.39314","identifier":"arXiv:2609.39314"},
+    {"@type": "ScholarlyArticle", "headline": "The eventual value of h₄, and improved bounds for the Choi–Erdős–Szemerédi pairwise-sums problem (Erdős #866)", "url": "https://github.com/demonstrandum-research/artifacts/blob/ec4b50507451094cd0e3710ceb9d9f1838aa58a0/problems/p4-erdos866/paper/draft-866.pdf", "author": {"@id": "https://orcid.org/0009-0003-6851-4139"}, "datePublished": "2026-07-08", "creativeWorkStatus": "Research draft"}
   ]
 }
 </script>
@@ -178,6 +179,47 @@ article,section{scroll-margin-top:20px}
 .nav{flex-wrap:wrap;gap:9px 16px;font-size:.82rem}.banner>a{display:none}.banner{font-size:.77rem}.case,.papers{padding:32px 0}.follow{gap:9px;padding-bottom:30px}.summary{font-size:1.19rem}
 }
 @media(max-width:430px){.lead .meta{font-size:.65rem}.nav{gap:9px 14px}.lead .links{gap:13px;font-size:.82rem}.lead .links a.primary{padding:11px}.banner span{line-height:1.65}.nav a:last-child{display:none}}
+.fibonacci{background:#112f38;padding:20px 24px 16px;border-radius:5px;color:#f6f3ea}
+.fibonacci .cap span:first-child{color:#ffc295}
+.fibonacci svg{width:100%;display:block;margin:9px auto;max-height:326px}
+.fibonacci text{font:18px var(--mono);text-anchor:middle;dominant-baseline:central;fill:#fffdfa}
+.fibNodes circle{fill:#b5e0d9;stroke:#112f38;stroke-width:4}
+.fibNodes text{font-size:21px;fill:#102f37;font-weight:bold}
+.fibEdges line{stroke:#93b9bf;stroke-width:1.4}
+.fibEdges .missing{stroke:#ffa76a;stroke-width:3.6}
+.fibLabels text{paint-order:stroke;stroke:#112f38;stroke-width:10px;stroke-linejoin:round}
+.fibLabels .missing{fill:#ffb87f;font-weight:bold;font-size:22px}
+.fibRow,.fibRow div{display:flex;gap:8px;align-items:center}
+.fibRow{border-top:1px solid #496971;padding-top:14px;gap:16px}
+.fibRow span{font:12px var(--mono);letter-spacing:.06em;color:#cae4e4;text-transform:uppercase}
+.fibRow div{flex:1}
+.fibRow button{padding:9px 0;border-radius:4px;border:1px solid #719399;flex:1;font:15px var(--mono)}
+.fibRow button[aria-pressed=true]{background:#ffbc89;color:#132e35;border-color:#ffbc89;font-weight:bold}
+.fibRow button:hover{border-color:#ffc295}
+.fibonacci output{font-size:.85rem;text-align:center;color:#e0eeec;display:block;margin-top:12px}
+.lead h1{font-size:clamp(2.5rem,4.63vw,4.05rem)}
+.ledger,.geo{border-top:1px solid var(--ink)}
+.ledger{padding:40px 0 30px;border-bottom:1px solid var(--ink)}
+.ledgerTop{display:grid;grid-template-columns:1fr 1fr;gap:4.5%;align-items:center}
+.ledgerTop h2{margin-top:10px;font-size:clamp(2rem,3.2vw,2.62rem)}
+.ledger p{color:var(--soft);font-size:.95rem;line-height:1.65}
+.lineage{display:grid;grid-template-columns:repeat(3,1fr);gap:4%;margin:34px 0 25px}
+.lineage article{border-top:1px solid var(--line);padding-top:20px;display:flex;flex-direction:column}
+.lineage h3{font-size:1.8rem;letter-spacing:-.03em;margin:10px 0}
+.lineage p{margin-bottom:17px}
+.lineage a,.fibNote a{color:var(--red);text-decoration:underline;text-underline-offset:3px}
+.lineage article>a{font-size:.91rem;font-weight:600;margin-top:auto;text-decoration:none}
+.lineage article>a:hover{text-decoration:underline}
+.fibNote{border-top:1px solid var(--line);padding-top:20px}
+.fibNote p{max-width:82ch;margin:16px auto}
+#erdos{padding:48px 0}
+.geo h2{font-size:clamp(2.4rem,4.38vw,3.9rem);margin:13px 0;letter-spacing:-.055em;line-height:1.06}
+.geo h2 em{color:var(--red)}
+.case{border-top:0}
+sup{line-height:0}
+@media(max-width:1000px){.nav{gap:10px 15px;font-size:.84rem}.lineage{gap:3%}.lineage .kicker{font-size:.68rem}.fibRow,.fibRow div{gap:6px}.fibonacci{padding:15px}.fibRow span{display:none}}
+@media(max-width:790px){.ledgerTop,.lineage{grid-template-columns:1fr;gap:20px}.ledger{padding:28px 0}.lead h1{font-size:clamp(2.15rem,10.7vw,3.98rem)}.geo h2{font-size:clamp(2rem,9.4vw,3.7rem)}.lineage{margin-top:24px}.lineage p{margin-bottom:10px}.lineage h3{font-size:1.6rem}#erdos{padding:35px 0}.banner span{line-height:1.7}.nav{gap:8px 14px}}
+@media(max-width:480px){.fibonacci{padding:13px}.fibonacci svg{margin:12px 0}.fibonacci output{font-size:.8rem}.fibRow button{font-size:14px;min-height:38px}.nav{font-size:.8rem}.nav a:nth-child(4){display:none}.banner .sep{display:none}.nav a:last-child{display:block}.banner b{display:block;font-size:.88rem}.banner span{font-size:.78rem}.lead .explain{font-size:.92rem}.lead .links{margin-top:20px}.lead h1{font-size:10.75vw}.lead .links{font-size:.79rem}}
 </style>
 </head>
 <body>
@@ -189,47 +231,71 @@ article,section{scroll-margin-top:20px}
         <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
       </svg>Demonstrandum
     </a>
-    <nav class="nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a><a href="#john">John Erlbacher</a></nav>
+    <nav class="nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/about/#methods">Methods</a><a href="/about/#engineering">Engineering</a><a href="/about/">About</a></nav>
   </div>
-  <div class="banner"><span><b>Erlbacher Research</b> &nbsp; / &nbsp; Mathematics &amp; engineering</span><a href="https://github.com/demonstrandum-research/artifacts">Public proofs &amp; code <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+  <div class="banner"><span><b>Erlbacher Research</b><span class="sep"> &nbsp; / &nbsp; </span>AI-assisted mathematics · Directed by <a href="/about/">John Erlbacher</a></span><a href="https://github.com/demonstrandum-research/artifacts">Public proofs &amp; code <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
 </header>
 <main id="main" class="wrap">
-  <article class="hero lead" aria-labelledby="headline">
+  <article class="hero lead" aria-labelledby="bigtitle">
     <div>
-      <div class="meta">Record construction · AlphaEvolve problem 60</div>
-      <h1 id="headline">36 points.<br><em>No five on a sphere.</em></h1>
-      <p class="summary">In June 2026, John Erlbacher’s AI research program raised the lower bound for a 13³ grid from 33 to 36. No five of our points lie on a common sphere or plane.</p>
-      <p class="explain">Our construction pairs every point with its opposite across the center. In December, <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848" class="inline">aeskod reached 37</a> with a different symmetry. You can check both results here.</p>
-      <div class="links"><a class="primary" href="/p/no-5-on-a-sphere/#explorer">Compare the constructions →</a><a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4">Original result <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+      <div class="meta">Number theory · Erdős problem 866</div>
+      <h1 id="bigtitle">One Erdős problem.<br><em>Three conjectures.</em></h1>
+      <p class="summary">In July 2026, John Erlbacher published three predictions about pairwise sums. By December, researchers had reported proofs of all three.</p>
+      <p class="explain">Try the Fibonacci conjecture. Take all 13 odd numbers from 1 to 26, then add 2, 4, 6, 10, 16 and 26, twice the Fibonacci numbers. No five distinct positive integers have all ten of their pairwise sums in this set.</p>
+      <p class="explain"><strong>Add any one of the seven missing numbers.</strong> A solution appears. The dots show the five integers. The lines show their sums.</p>
+      <div class="links"><a class="primary" href="#conjectures">Follow the three results ↓</a><a href="https://github.com/demonstrandum-research/artifacts/blob/ec4b50507451094cd0e3710ceb9d9f1838aa58a0/problems/p4-erdos866/paper/draft-866.pdf">July manuscript · §9.3</a></div>
     </div>
-    <figure class="cube" aria-label="Interactive lattice construction">
- 
- <div class="rim"><span id="gridName">36 points · 13³ grid</span><span id="coords">18 antipodal pairs</span></div>
- <svg class="plot" tabindex="0" role="img" aria-label="36 distinct points in a 13 by 13 by 13 lattice" viewBox="0 0 480 336">
- <defs>
- <radialGradient id="amber" cx=".34" cy=".24" r=".8"><stop stop-color="#fff6d5"/><stop offset=".45" stop-color="#ffc287"/><stop offset="1" stop-color="#eb8150"/></radialGradient>
- <pattern id="field" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M7 7h1" stroke="#93b7bc" stroke-opacity=".3" stroke-width="1.2"/></pattern>
- </defs>
- <rect width="480" height="336" fill="url(#field)"/>
- <g id="space"><path stroke="#8aabae" fill="none" d="M187.5,297.5L187.5,133.1M187.5,297.5L124.1,228.8M187.5,297.5L355.9,271.6M187.5,133.1L187.5,297.5M187.5,133.1L124.1,64.4M187.5,133.1L355.9,107.2M124.1,228.8L187.5,297.5M124.1,228.8L124.1,64.4M124.1,228.8L292.5,202.9M124.1,64.4L187.5,133.1M124.1,64.4L124.1,228.8M124.1,64.4L292.5,38.5M355.9,271.6L187.5,297.5M355.9,271.6L355.9,107.2M355.9,271.6L292.5,202.9M355.9,107.2L187.5,133.1M355.9,107.2L355.9,271.6M355.9,107.2L292.5,38.5M292.5,202.9L124.1,228.8M292.5,202.9L355.9,271.6M292.5,202.9L292.5,38.5M292.5,38.5L124.1,64.4M292.5,38.5L355.9,107.2M292.5,38.5L292.5,202.9"/><circle r="5" cx="182.2" cy="127.4" fill="#ffba82"/><circle r="5" cx="171.6" cy="184.4" fill="#ffba82"/><circle r="5" cx="139.9" cy="109.0" fill="#ffba82"/><circle r="5" cx="124.1" cy="228.8" fill="#ffba82"/><circle r="5" cx="180.4" cy="258.7" fill="#ffba82"/><circle r="5" cx="169.8" cy="206.2" fill="#ffba82"/><circle r="5" cx="138.1" cy="75.9" fill="#ffba82"/><circle r="5" cx="183.8" cy="94.4" fill="#ffba82"/><circle r="5" cx="173.3" cy="233.7" fill="#ffba82"/><circle r="5" cx="224.3" cy="148.3" fill="#ffba82"/><circle r="5" cx="203.2" cy="166.5" fill="#ffba82"/><circle r="5" cx="192.6" cy="114.0" fill="#ffba82"/><circle r="5" cx="227.8" cy="203.2" fill="#ffba82"/><circle r="5" cx="201.4" cy="201.9" fill="#ffba82"/><circle r="5" cx="257.7" cy="286.7" fill="#ffba82"/><circle r="5" cx="247.1" cy="247.8" fill="#ffba82"/><circle r="5" cx="199.5" cy="182.6" fill="#ffba82"/><circle r="5" cx="271.7" cy="229.7" fill="#ffba82"/><circle r="5" cx="208.3" cy="106.3" fill="#ffba82"/><circle r="5" cx="280.5" cy="153.4" fill="#ffba82"/><circle r="5" cx="232.9" cy="88.2" fill="#ffba82"/><circle r="5" cx="222.3" cy="49.3" fill="#ffba82"/><circle r="5" cx="278.6" cy="134.1" fill="#ffba82"/><circle r="5" cx="252.2" cy="132.8" fill="#ffba82"/><circle r="5" cx="287.4" cy="222.0" fill="#ffba82"/><circle r="5" cx="276.8" cy="169.5" fill="#ffba82"/><circle r="5" cx="255.7" cy="187.7" fill="#ffba82"/><circle r="5" cx="306.7" cy="102.3" fill="#ffba82"/><circle r="5" cx="296.2" cy="241.6" fill="#ffba82"/><circle r="5" cx="341.9" cy="260.1" fill="#ffba82"/><circle r="5" cx="310.2" cy="129.8" fill="#ffba82"/><circle r="5" cx="299.6" cy="77.3" fill="#ffba82"/><circle r="5" cx="355.9" cy="107.2" fill="#ffba82"/><circle r="5" cx="340.1" cy="227.0" fill="#ffba82"/><circle r="5" cx="308.4" cy="151.6" fill="#ffba82"/><circle r="5" cx="297.8" cy="208.6" fill="#ffba82"/></g></svg>
- <div class="actions" hidden>
- <div class="spin"><button aria-label="Rotate left">↶</button><button aria-label="Rotate right">↷</button><span>Drag to rotate</span></div>
- <button class="check">Verify 376,992 subsets</button>
- </div>
- <output aria-live="polite"></output>
- </figure>
+    <figure class="fibonacci" aria-label="Explore Erlbacher’s Fibonacci construction at n equals 13">
+      <div class="cap"><span>Conjecture C3 &nbsp; / &nbsp; n = 13</span><span>19 → 20 numbers</span></div>
+      <svg viewBox="0 0 470 320" role="img" aria-labelledby="fiveTitle">
+        <title id="fiveTitle">Adding 8 allows the integers 1, 2, 3, 4 and 5. Their sums are 3, 4, 5, 6, 5, 6, 7, 7, 8 and 9.</title>
+        <defs><pattern id="paperDots" width="15" height="15" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".8" fill="#4d7179"/></pattern></defs>
+        <rect width="470" height="320" fill="url(#paperDots)"/>
+        <g class="fibEdges"><line x1="235" y1="32" x2="405" y2="131"/><line x1="235" y1="32" x2="340" y2="285"/><line x1="235" y1="32" x2="130" y2="285"/><line x1="235" y1="32" x2="65" y2="131"/><line x1="405" y1="131" x2="340" y2="285"/><line x1="405" y1="131" x2="130" y2="285"/><line x1="405" y1="131" x2="65" y2="131"/><line x1="340" y1="285" x2="130" y2="285"/><line x1="340" y1="285" x2="65" y2="131" class="missing"/><line x1="130" y1="285" x2="65" y2="131"/></g>
+        <g class="fibLabels"><text x="320.0" y="81.5">3</text><text x="314.3" y="223.0">4</text><text x="155.7" y="223.0">5</text><text x="150.0" y="81.5">6</text><text x="372.5" y="208.0">5</text><text x="338.4" y="168.3">6</text><text x="235.0" y="131.0">7</text><text x="235.0" y="285.0">7</text><text x="129.6" y="167.2" class="missing">8</text><text x="97.5" y="208.0">9</text></g>
+        <g class="fibNodes"><circle cx="235" cy="32" r="23"/><text x="235" y="32">1</text><circle cx="405" cy="131" r="23"/><text x="405" y="131">2</text><circle cx="340" cy="285" r="23"/><text x="340" y="285">3</text><circle cx="130" cy="285" r="23"/><text x="130" y="285">4</text><circle cx="65" cy="131" r="23"/><text x="65" y="131">5</text></g>
+      </svg>
+      <div class="fibRow" hidden><span>Add</span><div role="group" aria-label="Choose the added number"><button type="button" aria-pressed="true" data-number="8">8</button><button type="button" aria-pressed="false" data-number="12">12</button><button type="button" aria-pressed="false" data-number="14">14</button><button type="button" aria-pressed="false" data-number="18">18</button><button type="button" aria-pressed="false" data-number="20">20</button><button type="button" aria-pressed="false" data-number="22">22</button><button type="button" aria-pressed="false" data-number="24">24</button></div></div>
+      <output id="fibReport" aria-live="polite">Adding 8 gives 43 possible sets of five integers.</output>
+    </figure>
   </article>
-  <section class="dispatch" aria-label="Research highlights">
-    <a href="/p/no-5-on-a-sphere/#grids"><div class="kicker">Independent verification</div><h2>Five grids, 36 to 44 points</h2><p>An independent audit confirmed our four larger constructions. On the 16³ grid, our earlier 42 points beat the other project’s 41.</p><span>See the comparison →</span></a>
-    <a href="#erdos"><div class="kicker">Number theory</div><h2>From 3,166 to 4</h2><p>Wouter van Doorn and John Erlbacher found the optimal constant for the four-integer case of Erdős problem 866.</p><span>Explore the theorem ↓</span></a>
-    <a href="/p/wave-1/"><div class="kicker">First study</div><h2>11 conjectures refuted</h2><p>Our first study produced counterexamples to eleven conjectures as stated, a proof in Lean and a new lower bound.</p><span>Inspect the evidence →</span></a>
+  <section class="ledger" id="conjectures" aria-labelledby="ledgerTitle">
+    <div class="ledgerTop">
+      <div><div class="kicker">July – December 2026</div><h2 id="ledgerTitle">Where the conjectures led</h2></div>
+      <p>Start with numbers chosen from 1 to 2<i>n</i>. How many must you choose to guarantee they contain every pairwise sum of a given number of distinct integers? The integers themselves can lie outside your set. Changing one condition changes the answer.</p>
+    </div>
+    <div class="lineage">
+      <article id="c1">
+        <div class="kicker">C1 · Four positive integers</div>
+        <h3>Exactly <i>n</i> + 4</h3>
+        <p>Our July proof established the formula for <i>n</i> ≥ 331,777. In September, Wouter van Doorn and John Erlbacher settled the full range from <i>n</i> = 6 in a <a href="https://arxiv.org/abs/2609.39314">joint preprint</a>. The argument is formalized in Lean.</p>
+        <a href="#erdos">Explore the four-integer case ↓</a>
+      </article>
+      <article id="c2">
+        <div class="kicker">C2 · Five integers of any sign</div>
+        <h3>Still <i>n</i> + 4</h3>
+        <p><a href="https://aixiv.online/abs/2609.03148">Boyang Hu</a> built on §10 of Erlbacher’s draft to report a proof for <i>n</i> ≥ 2<sup>64</sup>. <a href="https://aixiv.online/abs/2611.02994">Bennet Luis Koch</a> reported the bound from 94,000. In December, van Doorn gave a proof for every <i>n</i> ≥ 15, the proposed cutoff.</p>
+        <a href="https://github.com/Woett/Mathematical-shorts/blob/0a1ffe91acb18d54a2356c08f6886888c77a6e34/The%20cardinality%20of%20a%20set%20containing%20the%20pairwise%20sums%20of%20five%20integers.pdf">Read van Doorn’s note →</a>
+      </article>
+      <article id="c3">
+        <div class="kicker">C3 · Five positive integers</div>
+        <h3><i>n</i> + 1 + a Fibonacci count</h3>
+        <p>Erlbacher proved a lower bound of <i>n</i> + 1 plus the number of distinct positive Fibonacci numbers up to <i>n</i>. <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/">Cinna Davis</a> reports a matching upper bound for every <i>n</i> ≥ 13. The <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/review/">verification record</a> describes the exhaustive checks and the outstanding mathematical review.</p>
+        <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/proof/">Read Davis’s proof →</a>
+      </article>
+    </div>
+    <details class="fibNote"><summary>Why Fibonacci numbers appear, and what happens if all ten sums must differ</summary>
+      <p>Among five integers, at least three share a parity. Call them <i>x</i> &lt; <i>y</i> &lt; <i>z</i>. Their three pairwise sums are even. Halving the sums gives <i>a</i> &lt; <i>b</i> &lt; <i>c</i> with <i>a</i> + <i>b</i> − <i>c</i> = <i>x</i> &gt; 0. Three distinct Fibonacci values can never do that. The two smaller ones add to at most the largest.</p>
+      <p>So we can keep every odd number and double the Fibonacci values without creating a solution. Could a larger set do the same by trading odd numbers for evens? That was <a href="https://aixiv.online/problems/erlbachers-fibonacci-conjecture">Erlbacher’s Fibonacci conjecture</a>. Davis’s <a href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/prior-art/">account of the prior work</a> separates the construction from the matching upper bound.</p>
+      <p>In a <a href="https://aixiv.online/abs/2612.04327">separate December preprint</a>, Koch reports the same threshold for <i>n</i> ≥ 9,227,465 even when the ten sums must be distinct. In the small example above, try adding 20 to see ten different sums.</p>
+    </details>
   </section>
   <article id="erdos" class="hero" aria-labelledby="feature">
     <div>
       <div class="meta">Erdős 866 · Preprint <time datetime="2026-09-30">30 Sep 2026</time></div>
       <h2 id="feature">The sharp constant is <em>four.</em></h2>
       <p class="by">Wouter van Doorn &amp; <a href="#john">John Erlbacher</a></p>
-      <p class="summary">For the four-positive-integer case of Erdős problem 866, an earlier argument by van Doorn gave a constant of 3,166. We proved that 4 is enough and 3 can fail.</p><p class="explain">For every <span class="nowrap"><i>n</i> ≥ 6</span>, any <span class="nowrap"><i>n</i> + 4</span> numbers chosen from {1, …, 2<i>n</i>} contain all six pairwise sums of some four distinct positive integers.</p>
+      <p class="summary">For the four-positive-integer case of Erdős problem 866, van Doorn first sketched a bound of 3,166. The bound fell to 2,270, then to 4 for large sets. Our joint paper proves that 4 is enough for every <i>n</i> ≥ 6 and 3 can fail.</p><p class="explain">For every <span class="nowrap"><i>n</i> ≥ 6</span>, any <span class="nowrap"><i>n</i> + 4</span> numbers chosen from {1, …, 2<i>n</i>} contain all six pairwise sums of some four distinct positive integers.</p>
       <div class="links"><a class="primary" href="https://arxiv.org/abs/2609.39314v1">Read preprint<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://arxiv.org/pdf/2609.39314">PDF<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a><a href="https://github.com/Woett/Lean-files/blob/main/ErdosProblem866h4.lean">Lean 4 proof<svg aria-hidden="true" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
       <p class="paper-name"><cite>The cardinality of a set containing the pairwise sums of four positive integers</cite> · arXiv:2609.39314</p>
       <details><summary>How AI contributed to the proof</summary><p>Claude and Harmonic’s Aristotle developed and formalized the argument. Van Doorn and Erlbacher studied the formal proof and wrote the paper. <a class="inline" href="https://arxiv.org/html/2609.39314v1#S2">Read the authors’ account</a>.</p></details>
@@ -259,10 +325,36 @@ article,section{scroll-margin-top:20px}
       <span class="sr" id="announce" aria-live="polite"></span>
     </figure>
   </article>
-  <aside class="follow">
-    <div class="kicker">Subsequent work</div>
-    <div><h3>What changes with five integers?</h3><p>In his <a class="inline" href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p4-erdos866/paper/draft-866.pdf">earlier paper</a>, Erlbacher used the Fibonacci numbers to build a lower bound and conjectured that it was sharp. Cinna Davis has since <a class="inline" href="https://itsdavis.com/solved-conjectures/results/erdos-866-positive-five/">reported a proof of Erlbacher’s conjecture</a> for <i>n</i> ≥ 13. The proof awaits independent review.</p></div>
-  </aside>
+  <article id="grid" class="hero geo" aria-labelledby="headline">
+    <div>
+      <div class="meta">Record construction · AlphaEvolve problem 60</div>
+      <h2 id="headline">36 points.<br><em>No five on a sphere.</em></h2>
+      <p class="summary">How many points can you mark in a 13 × 13 × 13 grid without five sharing a sphere or plane? In June we raised the known lower bound from 33 to 36.</p>
+      <p class="explain">Our construction pairs every point with its opposite across the center. In December, <a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4#issuecomment-7796681848" class="inline">aeskod reached 37</a> with a different symmetry. <a class="inline" href="/p/no-5-on-a-sphere/#grids">An independent audit</a> also confirmed our four larger constructions, with 38 to 44 points.</p>
+      <div class="links"><a class="primary" href="/p/no-5-on-a-sphere/#explorer">Compare the constructions →</a><a href="https://github.com/google-deepmind/alphaevolve_repository_of_problems/issues/4">Original result <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
+    </div>
+    <figure class="cube" aria-label="Interactive lattice construction">
+ 
+ <div class="rim"><span id="gridName">36 points · 13³ grid</span><span id="coords">18 antipodal pairs</span></div>
+ <svg class="plot" tabindex="0" role="img" aria-label="36 distinct points in a 13 by 13 by 13 lattice" viewBox="0 0 480 336">
+ <defs>
+ <radialGradient id="amber" cx=".34" cy=".24" r=".8"><stop stop-color="#fff6d5"/><stop offset=".45" stop-color="#ffc287"/><stop offset="1" stop-color="#eb8150"/></radialGradient>
+ <pattern id="field" width="15" height="15" patternUnits="userSpaceOnUse"><path d="M7 7h1" stroke="#93b7bc" stroke-opacity=".3" stroke-width="1.2"/></pattern>
+ </defs>
+ <rect width="480" height="336" fill="url(#field)"/>
+ <g id="space"><path stroke="#8aabae" fill="none" d="M187.5,297.5L187.5,133.1M187.5,297.5L124.1,228.8M187.5,297.5L355.9,271.6M187.5,133.1L187.5,297.5M187.5,133.1L124.1,64.4M187.5,133.1L355.9,107.2M124.1,228.8L187.5,297.5M124.1,228.8L124.1,64.4M124.1,228.8L292.5,202.9M124.1,64.4L187.5,133.1M124.1,64.4L124.1,228.8M124.1,64.4L292.5,38.5M355.9,271.6L187.5,297.5M355.9,271.6L355.9,107.2M355.9,271.6L292.5,202.9M355.9,107.2L187.5,133.1M355.9,107.2L355.9,271.6M355.9,107.2L292.5,38.5M292.5,202.9L124.1,228.8M292.5,202.9L355.9,271.6M292.5,202.9L292.5,38.5M292.5,38.5L124.1,64.4M292.5,38.5L355.9,107.2M292.5,38.5L292.5,202.9"/><circle r="5" cx="182.2" cy="127.4" fill="#ffba82"/><circle r="5" cx="171.6" cy="184.4" fill="#ffba82"/><circle r="5" cx="139.9" cy="109.0" fill="#ffba82"/><circle r="5" cx="124.1" cy="228.8" fill="#ffba82"/><circle r="5" cx="180.4" cy="258.7" fill="#ffba82"/><circle r="5" cx="169.8" cy="206.2" fill="#ffba82"/><circle r="5" cx="138.1" cy="75.9" fill="#ffba82"/><circle r="5" cx="183.8" cy="94.4" fill="#ffba82"/><circle r="5" cx="173.3" cy="233.7" fill="#ffba82"/><circle r="5" cx="224.3" cy="148.3" fill="#ffba82"/><circle r="5" cx="203.2" cy="166.5" fill="#ffba82"/><circle r="5" cx="192.6" cy="114.0" fill="#ffba82"/><circle r="5" cx="227.8" cy="203.2" fill="#ffba82"/><circle r="5" cx="201.4" cy="201.9" fill="#ffba82"/><circle r="5" cx="257.7" cy="286.7" fill="#ffba82"/><circle r="5" cx="247.1" cy="247.8" fill="#ffba82"/><circle r="5" cx="199.5" cy="182.6" fill="#ffba82"/><circle r="5" cx="271.7" cy="229.7" fill="#ffba82"/><circle r="5" cx="208.3" cy="106.3" fill="#ffba82"/><circle r="5" cx="280.5" cy="153.4" fill="#ffba82"/><circle r="5" cx="232.9" cy="88.2" fill="#ffba82"/><circle r="5" cx="222.3" cy="49.3" fill="#ffba82"/><circle r="5" cx="278.6" cy="134.1" fill="#ffba82"/><circle r="5" cx="252.2" cy="132.8" fill="#ffba82"/><circle r="5" cx="287.4" cy="222.0" fill="#ffba82"/><circle r="5" cx="276.8" cy="169.5" fill="#ffba82"/><circle r="5" cx="255.7" cy="187.7" fill="#ffba82"/><circle r="5" cx="306.7" cy="102.3" fill="#ffba82"/><circle r="5" cx="296.2" cy="241.6" fill="#ffba82"/><circle r="5" cx="341.9" cy="260.1" fill="#ffba82"/><circle r="5" cx="310.2" cy="129.8" fill="#ffba82"/><circle r="5" cx="299.6" cy="77.3" fill="#ffba82"/><circle r="5" cx="355.9" cy="107.2" fill="#ffba82"/><circle r="5" cx="340.1" cy="227.0" fill="#ffba82"/><circle r="5" cx="308.4" cy="151.6" fill="#ffba82"/><circle r="5" cx="297.8" cy="208.6" fill="#ffba82"/></g></svg>
+ <div class="actions" hidden>
+ <div class="spin"><button aria-label="Rotate left">↶</button><button aria-label="Rotate right">↷</button><span>Drag to rotate</span></div>
+ <button class="check">Verify 376,992 subsets</button>
+ </div>
+ <output aria-live="polite"></output>
+ </figure>
+  </article>
+  <section class="dispatch" aria-label="Research beyond number theory">
+    <a href="/p/wave-1/"><div class="kicker">First study</div><h2>13 checked results</h2><p>Eleven refutations of conjectures as stated, a proof in Lean and a record construction. Each comes with evidence a reader can inspect.</p><span>Explore the study →</span></a>
+    <a href="/p/wave-1/#pandey"><div class="kicker">Graph theory</div><h2>One graph, two answers</h2><p>A relabeling exposed a contradiction in Pandey’s conjecture. Deep Bhattacharjee later gave an infinite family of such contradictions.</p><span>See the argument →</span></a>
+    <a href="/about/#follow-up"><div class="kicker">External references</div><h2>Who took it further?</h2><p>From an entry in the On-Line Encyclopedia of Integer Sequences to independent graph proofs, follow the public record of who did what.</p><span>Read the source list →</span></a>
+  </section>
   <section class="case" id="practice">
     <div><div class="kicker">Inside Demonstrandum · Graph theory</div><h2>How three AI systems built a proof together</h2>
     <div class="links"><a href="/p/strong-majority/two-routes/">Read the research log →</a></div></div>
@@ -270,7 +362,7 @@ article,section{scroll-margin-top:20px}
     <p>An OpenAI model built the core construction. Harmonic’s Aristotle supplied complementary lemmas. OpenAI and Anthropic models then independently verified the remaining steps over the shared construction. Both versions passed the Lean kernel.</p>
     <p>In the <a class="inline" href="/p/strong-majority/four-colors/">four-color investigation</a>, a proposed lemma survived 317 random graphs. A carefully built ten-vertex graph broke it.</p></div>
   </section>
-  <section id="research"  <section id="research" class="index" aria-labelledby="catalog">
+  <section id="research" class="index" aria-labelledby="catalog">
     <div class="row-head">
       <h2 id="catalog">Selected research</h2>
       <div class="filters" role="group" aria-label="Filter by evidence" hidden>
@@ -323,6 +415,11 @@ article,section{scroll-margin-top:20px}
         <p>Four lattice points in the plane refute the published equivalence. The Lean proof and audit identify exactly which claim fails.</p></div>
         <span class="arrow" aria-hidden="true">→</span>
       </a>
+      <a class="entry" data-kind="exact" href="/p/wave-1/#pandey">
+        <div class="tag">Graph theory<time datetime="2026-06">Jun 2026</time></div>
+        <div><h3>Pandey’s parity conjecture</h3><p>Two ways of drawing one graph force opposite predictions. Exact computations refute both directions of the conjecture.</p></div>
+        <span class="arrow" aria-hidden="true">→</span>
+      </a>
       <a class="entry" data-kind="exact" href="/p/graffiti-143-154/">
         <div class="tag">Spectral graphs<time datetime="2026-06">Jun 2026</time></div>
         <div><h3>Counterexamples to Graffiti 143 and 154</h3>
@@ -351,7 +448,7 @@ article,section{scroll-margin-top:20px}
     <div class="bio">
       <div class="kicker">Founder &amp; Research Director</div>
       <h2>John Erlbacher</h2>
-      <p>I founded Erlbacher Research to pursue difficult problems where a decisive answer would matter. I direct Demonstrandum, our AI-assisted mathematics program. I select problems, coordinate competing approaches and take responsibility for the claims we publish.</p>
+      <p>I founded Erlbacher Research and direct Demonstrandum, its mathematics program. I choose questions, set competing AI systems to work on them and decide what evidence justifies a public claim. I also publish the conjectures that survive our attempts to break them.</p>
       <div class="links"><a href="/about/">About John &amp; the program →</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID <svg aria-hidden="true" width="11" height="11" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M2 10 10 2M2 2H10V10"/></svg></a></div>
     </div>
     <div class="direction">
@@ -502,6 +599,42 @@ function verify(P,n){
 $('.check').onclick=()=>{$('output').textContent=verify(sets[selected],grid())};
 
 })();
+</script>
+<script>
+(()=>{
+ const q=s=>document.querySelector('.fibonacci '+s);
+ const qa=s=>[...document.querySelectorAll('.fibonacci '+s)];
+ const allowed=new Set([2,4,6,10,16,26]);
+ for(let k=1;k<26;k+=2)allowed.add(k);
+ const buttons=qa('button');
+ // Enumerate increasing positive quintuples. The two largest must sum to at most 26.
+ function choose(button){
+  const added=Number(button.dataset.number);
+  const ok=(x,y)=>allowed.has(x+y)||x+y===added;
+  let total=0,example;
+  for(let a=1;a<=10;a++)
+   for(let b=a+1;b<=11;b++)if(ok(a,b))
+    for(let c=b+1;c<=12;c++)if(ok(a,c)&&ok(b,c))
+     for(let d=c+1;d<=12;d++)if(ok(a,d)&&ok(b,d)&&ok(c,d))
+      for(let e=d+1;d+e<=26;e++)if(ok(a,e)&&ok(b,e)&&ok(c,e)&&ok(d,e)){
+       if(!example)example=[a,b,c,d,e];
+       total++;
+      }
+  const sums=[];
+  example.forEach((x,i)=>example.slice(i+1).forEach(y=>sums.push(x+y)));
+  qa('.fibNodes text').forEach((el,i)=>el.textContent=example[i]);
+  qa('.fibLabels text').forEach((el,i)=>{
+   el.textContent=sums[i];el.classList.toggle('missing',sums[i]===added);
+  });
+  qa('.fibEdges line').forEach((el,i)=>el.classList.toggle('missing',sums[i]===added));
+  buttons.forEach(b=>b.setAttribute('aria-pressed',b===button));
+  q('#fiveTitle').textContent='Integers '+example.join(', ')+'. Pairwise sums '+sums.join(', ')+'.';
+  q('#fibReport').textContent='Adding '+added+' gives '+total+' possible sets of five integers.';
+ }
+ buttons.forEach(button=>button.onclick=()=>choose(button));
+ choose(buttons[0]);q('.fibRow').hidden=false;
+})();
+
 </script>
 </body>
 </html>
