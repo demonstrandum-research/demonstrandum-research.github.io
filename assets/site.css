@@ -2,32 +2,30 @@
   --serif:"Charter","Bitstream Charter","Sitka Text","Iowan Old Style","Source Serif 4",Georgia,"Times New Roman",serif;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"Cascadia Code","Source Code Pro",Menlo,Consolas,monospace;
-  --paper:#15130f; --paper-raised:#242018; --ink:#eee8db; --ink-soft:#beb5a3; --ink-faint:#928872;
-  --masthead:#100e0a; --masthead-fg:#ece5d4; --masthead-faint:#948a75;
-  --accent:#d98b64; --accent-deep:#eba57e; --gold:#c79b4b;
-  --rule:#4a4333; --rule-soft:#342f27;
-  --ok:#9dc38b; --ok-bg:#202a1a; --warn:#dfa763; --warn-bg:#2a2013; --warn-border:#55401f;
-  --code-bg:#241f16;
-  --card-shadow:0 1px 2px rgba(0,0,0,.4),0 4px 14px rgba(0,0,0,.3);
-  --maxw:46rem;
+  --paper:#f8f6f0; --paper-raised:#fffef9; --ink:#192c34; --ink-soft:#41555c; --ink-faint:#53636a;
+  --masthead:#f8f6f0; --masthead-fg:#192c34; --masthead-faint:#495b60;
+  --accent:#a03923; --accent-deep:#78240f; --gold:#a03923;
+  --rule:#bfbbb0; --rule-soft:#d9d6ca;
+  --ok:#2f654c; --ok-bg:#eaf2e7; --warn:#854325; --warn-bg:#fff3e4; --warn-border:#dfbc94;
+  --code-bg:#efede6; --card-shadow:none; --maxw:50rem;
 }
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0; background:var(--paper); color:var(--ink);
-  font:17px/1.65 var(--serif);
+  font:18px/1.65 var(--serif);
   -webkit-font-smoothing:antialiased;
 }
 .wrap{max-width:var(--maxw); margin:0 auto; padding:0 1.25rem}
 a{color:var(--accent); text-decoration:none}
 a:hover{color:var(--accent-deep); text-decoration:underline}
 
-header.masthead{background:var(--masthead); color:var(--masthead-fg); border-bottom:3px solid var(--gold)}
+header.masthead{background:var(--masthead); color:var(--masthead-fg); border-bottom:1px solid var(--ink)}
 .mastrow{display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap;
   gap:.4rem 1.5rem; padding:1.15rem 0 1.05rem}
 h1.brand, .brand{margin:0}
 .brand a{color:var(--masthead-fg); text-decoration:none}
-.brand a:hover{text-decoration:none; color:#fff}
+.brand a:hover{text-decoration:none; color:var(--accent)}
 .brand .wordmark{display:block; font-family:var(--serif); font-weight:700; font-size:1.75rem; letter-spacing:-.01em; line-height:1.1}
 .brand .byline{display:block; margin-top:.25rem; font-family:var(--sans); font-size:.78rem; font-weight:400; letter-spacing:.025em; color:var(--masthead-faint)}
 .brand .byline strong{color:var(--masthead-fg); font-weight:600}
@@ -42,7 +40,7 @@ main{padding:2.4rem 0 1.2rem}
 .home-main .shelf{margin-top:0}
 .home-main + footer{margin-top:0}
 section{margin:0 0 2.6rem}
-h1.page{font-size:1.75rem; letter-spacing:-.01em; line-height:1.25; margin:0 0 .5rem; font-weight:700}
+h1.page{font-size:clamp(2rem,4vw,2.8rem); letter-spacing:-.035em; line-height:1.1; margin:0 0 1rem; font-weight:400}
 h2{font-size:1.3rem; letter-spacing:-.005em; margin:2.2rem 0 .8rem}
 h3{font-size:1.05rem; margin:1.5rem 0 .5rem}
 p{margin:0 0 1rem}
@@ -100,3 +98,13 @@ footer .fine{font-size:.8rem; color:var(--ink-faint)}
   .proj{padding:1.1rem}
   th,td{padding:.5rem .55rem}
 }
+
+main, footer, .item{overflow-wrap:anywhere}
+pre{overflow-wrap:normal;max-width:100%}
+main h2{font-size:1.6rem;line-height:1.25;letter-spacing:-.025em}
+main .page{text-wrap:balance}
+main section{scroll-margin-top:24px}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main p a, main li a, footer a{text-decoration:underline;text-underline-offset:3px}
+header .brand .wordmark{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+@media(max-width:480px){h1.page{font-size:2rem}.mastrow{gap:12px}.brand .byline{line-height:1.45}}
