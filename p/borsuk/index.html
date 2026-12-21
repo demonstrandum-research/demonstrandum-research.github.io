@@ -3,39 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Borsuk Conjecture 3, Disproved in Lean 4 &mdash; Demonstrandum</title>
+<title>Borsuk Conjecture 3, Disproved in Lean 4 · Erlbacher Research</title>
 <meta name="description" content="Conjecture 3 of Brose, De Loera, L&oacute;pez-Campos &amp; Torres on lattice-diameter Borsuk partitions is false as stated &mdash; a four-point witness at d = 2, formalized and kernel-checked in Lean 4.">
 <link rel="canonical" href="https://demonstrandum-research.org/p/borsuk/">
 <meta property="og:title" content="A Discrete Borsuk Partition Conjecture, Disproved in Lean 4">
 <meta property="og:description" content="A four-point witness refutes Conjecture 3 as stated at d = 2; the counterexample is kernel-checked in Lean 4.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://demonstrandum-research.org/p/borsuk/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
 </head>
-<body>
-<header class="masthead">
-  <div class="wrap mastrow">
-    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
-      </svg>Demonstrandum</a>
-    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
-  </div>
-</header>
-<main>
+<body class="article" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main">
   <div class="wrap">
-    <p class="crumb"><a href="/#research">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Discrete Borsuk partition</span></p>
-    <h1 class="page">A Discrete Borsuk Partition Conjecture, Disproved in Lean 4</h1>
+    <p class="crumb"><a href="/research/">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Discrete Borsuk partition</span></p>
+    <h1 class="page">Four points that refuse to form a square</h1>
     <p class="muted small">11 June 2026 &middot; kernel-checked &middot; not externally refereed</p>
 
     <section>
-      <p class="article-lede"><em>A four-point lattice set separates maximal discrete Borsuk number from the cube characterization proposed in Conjecture 3.</em></p>
+      <p class="intro">A conjecture about dividing a set into smaller pieces predicts a square. Counting the points inside one quadrilateral shows why that prediction fails.</p><figure class="illustrated"><svg viewBox="0 0 480 360" role="img" aria-label="A quadrilateral with four corner points and three interior lattice points"><circle cx="57" cy="306" r="2.35" fill="#86a0a2"><title>(-2, 0)</title></circle><circle cx="57" cy="254" r="2.35" fill="#86a0a2"><title>(-2, 1)</title></circle><circle cx="57" cy="202" r="2.35" fill="#86a0a2"><title>(-2, 2)</title></circle><circle cx="57" cy="150" r="2.35" fill="#86a0a2"><title>(-2, 3)</title></circle><circle cx="57" cy="98" r="2.35" fill="#86a0a2"><title>(-2, 4)</title></circle><circle cx="57" cy="46" r="2.35" fill="#86a0a2"><title>(-2, 5)</title></circle><circle cx="109" cy="306" r="2.35" fill="#86a0a2"><title>(-1, 0)</title></circle><circle cx="109" cy="254" r="2.35" fill="#86a0a2"><title>(-1, 1)</title></circle><circle cx="109" cy="202" r="2.35" fill="#86a0a2"><title>(-1, 2)</title></circle><circle cx="109" cy="150" r="2.35" fill="#86a0a2"><title>(-1, 3)</title></circle><circle cx="109" cy="98" r="2.35" fill="#86a0a2"><title>(-1, 4)</title></circle><circle cx="109" cy="46" r="2.35" fill="#86a0a2"><title>(-1, 5)</title></circle><circle cx="161" cy="306" r="2.35" fill="#86a0a2"><title>(0, 0)</title></circle><circle cx="161" cy="254" r="2.35" fill="#86a0a2"><title>(0, 1)</title></circle><circle cx="161" cy="202" r="2.35" fill="#86a0a2"><title>(0, 2)</title></circle><circle cx="161" cy="150" r="2.35" fill="#86a0a2"><title>(0, 3)</title></circle><circle cx="161" cy="98" r="2.35" fill="#86a0a2"><title>(0, 4)</title></circle><circle cx="161" cy="46" r="2.35" fill="#86a0a2"><title>(0, 5)</title></circle><circle cx="213" cy="306" r="2.35" fill="#86a0a2"><title>(1, 0)</title></circle><circle cx="213" cy="254" r="2.35" fill="#86a0a2"><title>(1, 1)</title></circle><circle cx="213" cy="202" r="2.35" fill="#86a0a2"><title>(1, 2)</title></circle><circle cx="213" cy="150" r="2.35" fill="#86a0a2"><title>(1, 3)</title></circle><circle cx="213" cy="98" r="2.35" fill="#86a0a2"><title>(1, 4)</title></circle><circle cx="213" cy="46" r="2.35" fill="#86a0a2"><title>(1, 5)</title></circle><circle cx="265" cy="306" r="2.35" fill="#86a0a2"><title>(2, 0)</title></circle><circle cx="265" cy="254" r="2.35" fill="#86a0a2"><title>(2, 1)</title></circle><circle cx="265" cy="202" r="2.35" fill="#86a0a2"><title>(2, 2)</title></circle><circle cx="265" cy="150" r="2.35" fill="#86a0a2"><title>(2, 3)</title></circle><circle cx="265" cy="98" r="2.35" fill="#86a0a2"><title>(2, 4)</title></circle><circle cx="265" cy="46" r="2.35" fill="#86a0a2"><title>(2, 5)</title></circle><circle cx="317" cy="306" r="2.35" fill="#86a0a2"><title>(3, 0)</title></circle><circle cx="317" cy="254" r="2.35" fill="#86a0a2"><title>(3, 1)</title></circle><circle cx="317" cy="202" r="2.35" fill="#86a0a2"><title>(3, 2)</title></circle><circle cx="317" cy="150" r="2.35" fill="#86a0a2"><title>(3, 3)</title></circle><circle cx="317" cy="98" r="2.35" fill="#86a0a2"><title>(3, 4)</title></circle><circle cx="317" cy="46" r="2.35" fill="#86a0a2"><title>(3, 5)</title></circle><circle cx="369" cy="306" r="2.35" fill="#86a0a2"><title>(4, 0)</title></circle><circle cx="369" cy="254" r="2.35" fill="#86a0a2"><title>(4, 1)</title></circle><circle cx="369" cy="202" r="2.35" fill="#86a0a2"><title>(4, 2)</title></circle><circle cx="369" cy="150" r="2.35" fill="#86a0a2"><title>(4, 3)</title></circle><circle cx="369" cy="98" r="2.35" fill="#86a0a2"><title>(4, 4)</title></circle><circle cx="369" cy="46" r="2.35" fill="#86a0a2"><title>(4, 5)</title></circle><circle cx="421" cy="306" r="2.35" fill="#86a0a2"><title>(5, 0)</title></circle><circle cx="421" cy="254" r="2.35" fill="#86a0a2"><title>(5, 1)</title></circle><circle cx="421" cy="202" r="2.35" fill="#86a0a2"><title>(5, 2)</title></circle><circle cx="421" cy="150" r="2.35" fill="#86a0a2"><title>(5, 3)</title></circle><circle cx="421" cy="98" r="2.35" fill="#86a0a2"><title>(5, 4)</title></circle><circle cx="421" cy="46" r="2.35" fill="#86a0a2"><title>(5, 5)</title></circle><polygon points="161,306 213,306 317,46 161,254" fill="#d9a689" fill-opacity=".35" stroke="#ae4026" stroke-width="2.2"/><circle cx="161" cy="306" r="8" fill="#a9381e"><title>(0, 0)</title></circle><circle cx="213" cy="306" r="8" fill="#a9381e"><title>(1, 0)</title></circle><circle cx="317" cy="46" r="8" fill="#a9381e"><title>(3, 5)</title></circle><circle cx="161" cy="254" r="8" fill="#a9381e"><title>(0, 1)</title></circle><g id="inner"><circle cx="213" cy="254" r="7" fill="#163d4e"><title>(1, 1)</title></circle><circle cx="213" cy="202" r="7" fill="#163d4e"><title>(1, 2)</title></circle><circle cx="265" cy="150" r="7" fill="#163d4e"><title>(2, 3)</title></circle></g><text font-family="monospace" font-size="16" fill="#17343d" x="93" y="330">(0, 0)</text><text font-family="monospace" font-size="16" fill="#17343d" x="225" y="330">(1, 0)</text><text font-family="monospace" font-size="16" fill="#17343d" x="329" y="36">(3, 5)</text><text font-family="monospace" font-size="16" fill="#17343d" x="93" y="243">(0, 1)</text></svg>
+<button id="reveal" hidden>Count the lattice points</button>
+<figcaption id="counted" aria-live="polite">Four corners and three interior points give seven in all. No square of integer side length contains exactly seven lattice points.</figcaption></figure>
+<script>
+(()=>{
+const btn=document.getElementById('reveal'),dots=document.getElementById('inner'),caption=document.getElementById('counted'),answer=caption.textContent;
+const render=show=>{dots.style.display=show?'inline':'none';caption.textContent=show?answer:'How many grid points are on or inside this quadrilateral? Count the four red corners too.';btn.textContent=show?'Hide the count':'Count the lattice points';btn.setAttribute('aria-pressed',String(show))};
+btn.hidden=false;render(false);btn.onclick=()=>render(dots.style.display==='none');
+})();
+</script>
       <p>Conjecture 3 of Brose, De Loera, L&oacute;pez-Campos, and Torres is false as stated in dimension 2: an explicit four-point set has discrete Borsuk number 4, but its convex hull is not unimodularly equivalent to any lattice square. The witness and the failure of the printed biconditional are formalized in Lean&nbsp;4.30.0, making the small counterexample a kernel-checked refutation rather than a numerical observation.</p>
       <p>The conjecture appears in <em>On Lattice Diameter Segments and A Discrete Borsuk Partition Problem</em> (arXiv:2508.20009 v1, posted 27 August 2025), where it characterizes bounded lattice sets whose discrete Borsuk number is 2<sup>d</sup>. The preprint was still v1-only on 11 June 2026, and no posted resolution was found. The authors were notified privately.</p>
     </section>
 
     <section>
-      <h2>The frozen statement</h2>
+      <h2>The original statement</h2>
       <p>The arXiv LaTeX source at <code>paper/sections/Borsuk.tex</code>, line 76, states: &ldquo;Let S &sub; Z^d be a bounded set. Then &beta;_Z(S) = 2^d if and only if conv(S) is unimodularly equivalent to a d-cube [0,m]^d for any m &isin; N.&rdquo;</p>
     </section>
 
@@ -64,19 +66,11 @@ Borsuk.conjecture3_false</code></pre>
       <p>The refutation is of the biconditional as printed; the dimension-2 instance suffices because it quantifies over all dimensions. The witness does not refute the unstated full-set variant S = conv(S) &cap; Z^d. Designed follow-up witnesses B and C were stretch goals and are not claimed.</p>
       <p>The kernel guarantees the Lean statements. Their correspondence with the paper's definitions is human-checked against its LaTeX and documented in the <a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p3-moonshot/borsuk/lean/READING-KIT.md">reading kit</a> and <a href="https://github.com/demonstrandum-research/artifacts/blob/main/problems/p3-moonshot/borsuk/STATUS.md">status report</a>. The result has not been externally refereed. Corrections will be logged, dated, and never silent.</p>
     </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="contact">
-      <strong>John Erlbacher · Erlbacher Research</strong>
-      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
-      <a href="https://github.com/demonstrandum-research">GitHub</a>
-    </div>
-    <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
-  </div>
-</footer>
-</body>
-</html>
+  <aside class="more"><div>Read next</div><a href="/p/wave-1/#pandey">How one graph gave opposite predictions</a></aside>
+</div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+</body></html>
