@@ -3,40 +3,33 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sun Conjecture 4.6(ii), Refuted &mdash; Demonstrandum</title>
+<title>Sun Conjecture 4.6(ii), Refuted · Erlbacher Research</title>
 <meta name="description" content="Part (ii) of Zhi-Wei Sun's Conjecture 4.6 on the signs of sine and cosecant permanents fails at p = 29, the first prime beyond Sun's table.">
 <link rel="canonical" href="https://demonstrandum-research.org/p/sun-46/">
 <meta property="og:title" content="Sun's Conjecture 4.6(ii) on Sine Permanents, Refuted at p = 29">
 <meta property="og:description" content="Part (ii) of Conjecture 4.6 fails on both clauses at p = 29; part (i) is not refuted.">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://demonstrandum-research.org/p/sun-46/">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/assets/site.css?v=4">
+<link rel="icon" href="/favicon.svg?v=5" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/site.css?v=37">
 </head>
-<body>
-<header class="masthead">
-  <div class="wrap mastrow">
-    <a class="brand" href="/">      <svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.8">
-        <path d="M20 3 3 34h34L20 3v20L3 34m17-11 17 11"/><g fill="currentColor"><circle cx="20" cy="4" r="2.4"/><circle cx="3.5" cy="34" r="2.4"/><circle cx="36.5" cy="34" r="2.4"/><circle cx="20" cy="23" r="2.4"/></g>
-      </svg>Demonstrandum</a>
-    <nav class="site-nav" aria-label="Main"><a href="/#research">Research</a><a href="/#papers">Papers</a><a href="/about/">Methods</a><a href="/about/#engineering">Engineering</a></nav>
-  </div>
-</header>
-<main>
+<body class="article" id="top">
+<a class="jump" href="#main">Skip to content</a><header class="sitehead"><a class="brand" href="/"><svg aria-hidden="true" viewBox="0 0 44 44" width="42"><path d="M22 4 3 38H41L22 4V26L3 38M22 26 41 38" fill="none" stroke="currentColor" stroke-width="2.2"></path><circle cx="22" cy="26" r="3"></circle></svg>Erlbacher Research</a><nav aria-label="Main"><a href="/research/">Research</a><a href="/#questions">Open questions</a><a href="/research/#papers">Papers</a><a href="/about/#follow-up">Follow-up work</a><a href="/engineering/">Engineering</a><a href="/about/">About</a></nav></header>
+<main id="main">
   <div class="wrap">
-    <p class="crumb"><a href="/#research">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Sun's Conjecture 4.6(ii)</span></p>
-    <h1 class="page">Sun's Conjecture 4.6(ii) on Sine Permanents, Refuted at p = 29</h1>
+    <p class="crumb"><a href="/research/">Research</a> &middot; <a href="/p/wave-1/">Feasibility study</a> &middot; <span>Sun's Conjecture 4.6(ii)</span></p>
+    <h1 class="page">The first prime past Sun’s table</h1>
     <p class="muted small">12 June 2026 &middot; dual-checker &middot; not externally refereed</p>
 
     <section>
-      <p class="article-lede"><em>The first prime beyond Sun's table violates both sign characterizations in part (ii).</em></p>
+      <p class="intro">At 29, both sign predictions in Sun’s Conjecture 4.6(ii) fail. One permanent is positive when the formula says it should be negative. The other is negative when it should be positive.</p>
       <p>Part (ii) of Zhi-Wei Sun's Conjecture 4.6 is false as stated at p = 29, where both predicted signs fail simultaneously. Exact computations across four algorithmically independent layers and five implementations certify the two integer values; the result leaves the conjecture's divisibility assertion in part (i) untouched.</p>
       <p>Conjecture 4.6 appears in <em>Arithmetic properties of some permanents</em> (arXiv:2108.07723v7). It concerns the integer-normalized sine and cosecant permanents s_n and s&prime;_p defined in Theorem 1.6: part (i) gives a divisibility assertion for odd composite n, while part (ii) proposes two sign characterizations for odd primes.</p>
       <p>The conjecture was posed in 2021, remained unchanged through v7 in 2022, and that version was still latest on 12 June 2026. Sun's table stops at p = 23, and neither sequence is in OEIS. The author was notified privately.</p>
     </section>
 
     <section>
-      <h2>The frozen statement</h2>
+      <h2>The original statement</h2>
       <p>The TeX source at <code>paper.tex</code>, line 1109, states: &ldquo;(i) If n&gt;1 is odd and composite, then s_n &equiv; 0 (mod n). (ii) Let p be an odd prime. Then s_p &lt; 0 &hArr; p &equiv; 5 (mod 12), and s&prime;_p &lt; 0 &hArr; p &equiv; 7 (mod 8).&rdquo;</p>
     </section>
 
@@ -63,19 +56,11 @@
       <p>Part (i) is not refuted: it was tested for all 15 odd composite n &le; 65 and held in every case, and it remains open. No replacement sign law is claimed; the certified range ends at p &le; 61 for primes and n &le; 65 for odd composites.</p>
       <p>The result has not been externally refereed. Corrections will be logged, dated, and never silent.</p>
     </section>
-  </div>
-</main>
-
-<footer>
-  <div class="wrap">
-    <div class="contact">
-      <strong>John Erlbacher · Erlbacher Research</strong>
-      <a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a>
-      <a href="https://orcid.org/0009-0003-6851-4139">ORCID 0009-0003-6851-4139</a>
-      <a href="https://github.com/demonstrandum-research">GitHub</a>
-    </div>
-    <p class="fine">Code: MIT. Text &amp; data: CC BY 4.0. Corrections are never silent &mdash; see <a href="/about/#corrections">the correction history</a>.</p>
-  </div>
-</footer>
-</body>
-</html>
+  <aside class="more"><div>Read next</div><a href="/p/borsuk/">Why seven lattice points rule out a square</a></aside>
+</div></main>
+<footer class="sitefoot"><div class="endcap"><div><a class="brand" href="/">Erlbacher Research</a><p>Demonstrandum · AI-assisted mathematics</p><a href="mailto:john@demonstrandum-research.org">john@demonstrandum-research.org</a></div>
+<div><b>Explore</b><a href="/#grid">The 37th point</a><a href="/p/erdos-866/">Three conjectures</a><a href="/research/">Research archive</a><a href="/research/#papers">Papers &amp; notes</a></div>
+<div><b>Program</b><a href="/about/">John Erlbacher</a><a href="/about/#methods">Methods</a><a href="/about/#verification">Verification</a><a href="/about/#corrections">Corrections</a></div>
+<div><b>Connect</b><a href="/engineering/">Engineering</a><a href="/about/#follow-up">Follow-up work</a><a href="https://github.com/demonstrandum-research/artifacts">Proof repository</a><a href="https://github.com/demonstrandum-research">GitHub</a><a href="https://orcid.org/0009-0003-6851-4139">ORCID</a></div></div>
+<div class="rights">Code · MIT &nbsp; / &nbsp; Text &amp; data · CC BY 4.0</div></footer>
+</body></html>
